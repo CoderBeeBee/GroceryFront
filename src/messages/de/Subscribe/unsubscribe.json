@@ -1,0 +1,27 @@
+{
+	"Unsubscribe": {
+		"unsubscribeTitle": "Newsletter abbestellen",
+		"unsubscribeSubtitle": "Es tut uns leid, dass Sie sich abmelden. Bitte bestätige unten, dass du keine Informationen mehr über umweltfreundliche Produkte, Rezepte und Rabatte erhalten möchtest.",
+		"unsubscribeTitleSuccess": "Newsletter abgemeldet",
+		"unsubscribeSubtitleSuccess": "Deine E-Mail-Adresse <strong>{email}</strong> wurde erfolgreich aus unserer Mailingliste entfernt. Die Änderung tritt sofort in Kraft.",
+		"unsubscribeEmailPill": "E-Mail-Adresse",
+		"unsubscribeReasonsTitle": "Bitte teilen Sie uns mit, warum Sie sich abmelden (optional)",
+		"You are sending messages too often": "Sie versenden zu oft Nachrichten",
+		"Content about healthy food does not interest me": "Inhalte über gesunde Ernährung interessieren mich nicht",
+		"I do not recall signing up for the list": "Ich kann mich nicht daran erinnern, mich für die Liste angemeldet zu haben",
+		"Another reason": "Anderer Grund",
+		"Confirm unsubscribe": "Abmeldung bestätigen",
+		"Proccesing": "Wird bearbeitet...",
+		"Back to shop": "Zurück zum Shopp",
+		"Back to the store": "Ich habe es mir anders überlegt – zurück zum Shop",
+
+		"GDPR": "Hinweis zur Datenverarbeitung (DSGVO)",
+		"Go to the store": "Zum Shop",
+		"Privacy Policy": "Datenschutzerklärung",
+		"Newsletter Terms and Conditions": "AGB für den Newsletter",
+		"Contact the Data Protection Officer": "Datenschutzbeauftragten kontaktieren",
+
+		"Subscriber do not exists": "Abonnent existiert nicht",
+		"An unexpected error has occured": "Ein unerwarteter Fehler ist aufgetreten"
+	}
+}

@@ -1,7 +1,7 @@
-.newsLetterSection {
+.subscribeSection {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
+	// align-items: center;
 	justify-content: center;
 	width: 100%;
 	height: 100%;
@@ -10,7 +10,7 @@
 	background-position: center;
 	border-radius: var(--borderRadius_14);
 
-	.newsLetterTextGroup {
+	.subscribeTextGroup {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -35,19 +35,19 @@
 			}
 		}
 
-		.newsLetterText {
+		.subscribeText {
 			display: flex;
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
 
-			.newsLetterH3 {
+			.subscribeTitle {
 				font-size: var(--fontSize_24);
 				font-weight: 600;
 				font-family: var(--font-lora);
 			}
 
-			.newsLetterP {
+			.subscribeDescription {
 				font-size: var(--fontSize_14);
 				text-align: center;
 				font-weight: 500;
@@ -58,29 +58,29 @@
 }
 
 @media (width > 768px) {
-	.newsLetterSection {
+	.subscribeSection {
 		flex-direction: row;
 
-		.newsLetterTextGroup {
+		.subscribeTextGroup {
 			width: 50%;
 		}
 	}
 }
 @media (width > 1000px) {
-	.newsLetterSection {
-		.newsLetterTextGroup {
+	.subscribeSection {
+		.subscribeTextGroup {
 			flex-direction: row;
 			align-items: start;
 			gap: 0 2rem;
 
-			.newsLetterText {
+			.subscribeText {
 				align-items: start;
-				max-width: 400px;
+				max-width: 600px;
 
-				.newsLetterH3 {
+				.subscribeTitle {
 					font-size: var(--fontSize_28);
 				}
-				.newsLetterP {
+				.subscribeDescription {
 					text-align: start;
 				}
 			}

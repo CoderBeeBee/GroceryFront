@@ -7,13 +7,14 @@ type CarouselButtonType = {
 	nextSlide?: () => void
 	prevSlide?: () => void
 	className?: string
+	
 }
 
 const CarouselButton = ({ type, className, nextSlide, prevSlide }: CarouselButtonType) => {
 	return (
 		<button
 			type="button"
-			aria-label="Prev Slide"
+			aria-label={type === 'prev' ? 'Previous Slide' : 'Next Slide'}
 			className={clsx(styles.controlButton, className, {
 				[styles.controlButtonPrev]: type === 'prev',
 				[styles.controlButtonNext]: type === 'next',

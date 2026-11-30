@@ -1,0 +1,19 @@
+{
+	"Subscribe": {
+		"Title": "Get Fresh Deals Weekly",
+		"Description": "Subscribe to get exclusive offers, new arrivals, and healthy tips straight to your inbox.",
+		"Placeholder": "Enter your email address",
+		"Subscribe": "Subscribe",
+		"Success":"Subscription completed successfully. Check your email",
+		"Invalid email address": "Invalid email address.",
+		"emailTooShort": "Email must have at least 6 characters.",
+		"emailTooLong": "The email is too long. Max 254 characters.",
+		"BrevoError":"We were unable to subscribe you due to a temporary technical issue on the server's end. Please try again later.",
+		"Subscription is active":"Your subscription is active",
+		"An unexpected error has occured":"An unexpected error has occured",
+		"Too many attempts":"Too many attempts. Try again later."
+		
+	}
+
+
+}

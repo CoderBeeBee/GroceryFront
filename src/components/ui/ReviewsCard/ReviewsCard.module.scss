@@ -2,9 +2,7 @@
 	display: flex;
 	flex-direction: row;
 	flex: 1 0 100%;
-	padding: 4px;
-
-	gap: var(--carouselPadding);
+	gap: 2rem;
 	padding: 2rem;
 	background-color: var(--color-green-white-100);
 	border-radius: var(--borderRadius_12);

@@ -22,7 +22,10 @@ import contact from './Contact/contact.json'
 import categories from './HomePage/categories.json'
 import footer from './Footer/footer.json'
 import trustSection from './HomePage/trust.json'
-import newsletter from './Newsletter/newsletter.json'
+import subscribe from './Subscribe/subscribe.json'
+import subscriptionVerification from './Subscribe/subscriptionVerification.json'
+import unsubscribe from './Subscribe/unsubscribe.json'
+
 const messages = {
 	...mobile,
 	...common,
@@ -48,7 +51,9 @@ const messages = {
 	...categories,
 	...footer,
 	...trustSection,
-	...newsletter,
+	...subscribe,
+	...subscriptionVerification,
+	...unsubscribe,
 }
 
 export default messages

@@ -1,0 +1,44 @@
+{	"SubscriptionLayout":{"Healthy choices every day":"Healthy choices every day."},
+	"SubscriptionSuccess": {
+		"VERIFIED SUBSCRIPTION": "SUBSCRIPTION VERIFIED",
+		"All done": "All done! Welcome to our community!",
+		"Description": "Your subscription has been successfully verified and is now active. You can now enjoy all the benefits that await you.",
+		"For you": "What's in store for you?",
+		"Special offers": "Special Offers and Promotions",
+		"Inspiration": "Inspiration and Recipes for Healthy Meals",
+		"News": "News from the World of Natural Foods",
+		"Explore": "Explore our store",
+		"Acknowledgments": "Thank you for being with us!"
+	},
+
+	"SubscriptionVerified": {
+		"ADDRESS ALREADY CONFIRMED": "ADDRESS ALREADY CONFIRMED",
+		"Already Verified": "Your subscription has already been verified!",
+		"Description": "This email address has already been successfully verified. Your newsletter subscription is active and does not need to be verified again.",
+		"Everything ready!": "Everything's ready!",
+		"Verified": "Your email address has already been verified",
+		"Active": "Your newsletter subscription remains active",
+		"Dont need": "You don't need to do anything else",
+		"Explore": "Go to the home page",
+		"Acknowledgments": "Thank you for being with us!"
+	},
+	"SubscriptionError": {
+		"LINK IS OUTDATED": "LINK IS OUTDATED",
+		"Not verified": "The email address could not be verified",
+		"Description": "The verification link is invalid or has expired. Don't worry—you can try again to complete the email confirmation process.",
+		"For you": "What can you do?",
+		"Check": "Check to see if you have the most recent message with the verification link.",
+		"Expired": "If the link has expired, try requesting the verification message again.",
+		"Contact": "If you continue to experience problems, please contact our team—we'll be happy to help.",
+		"Back to Shop": "Back to Shop",
+		"Acknowledgments": "Thank you for your interest in our community!",
+		"Resend": "Resend",
+		"The Activation Link has been resent": "The Activation Link has been resent",
+		"Invalid or expired token": "Invalid or expired token",
+		"Invalid verification token": "Invalid verification token",
+		"An unexpected error has occurred": "An unexpected error has occurred",
+		"Too many attempts": "Too many attempts. Please try again later",
+		"BrevoError":"We were unable to subscribe you due to a temporary technical issue on the server's end. Please try again later."
+		
+	}
+}

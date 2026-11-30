@@ -1,19 +1,20 @@
-import { useTranslations } from 'next-intl'
 import ReviewsCarousel from './ReviewsCarousel/ReviewsCarousel'
 import styles from './Reviews.module.scss'
 import clsx from 'clsx'
-import { reviewsType } from '../../../types/reviews.type'
 import { Suspense } from 'react'
 import ReviewsSkeleton from './ReviewsSkeleton/ReviewsSkeleton'
+import { getTranslations } from 'next-intl/server'
+import getReviews from '@/src/api/getReviews'
 
-const Reviews = ({ initialReviews }: { initialReviews: reviewsType[] }) => {
-	const t = useTranslations('Reviews')
+const Reviews = async () => {
+	const t = await getTranslations('Reviews')
+	const reviewsPromise = getReviews()
 	return (
 		<div className={clsx('row', styles.reviewsWrapper)}>
 			<h3 className={styles.reviewsName}>{t('Title')}</h3>
 
 			<Suspense fallback={<ReviewsSkeleton />}>
-				<ReviewsCarousel initialReviews={initialReviews} />
+				<ReviewsCarousel reviewsPromise={reviewsPromise} />
 			</Suspense>
 		</div>
 	)

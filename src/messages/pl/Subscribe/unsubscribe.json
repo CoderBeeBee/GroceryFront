@@ -1,0 +1,29 @@
+{
+    "Unsubscribe":{
+        "unsubscribeTitle":"Rezygnacja z newslettera",
+        "unsubscribeSubtitle":"Szkoda, że odchodzisz. Potwierdź poniżej, że chcesz zrezygnować z otrzymywania informacji o ekologicznych nowościach, przepisach i zniżkach.",
+        "unsubscribeTitleSuccess":"Wypisano z newslettera",
+        "unsubscribeSubtitleSuccess":"Twój adres <strong>{email}</strong> został pomyślnie usunięty z naszej listy mailingowej. Zmiana obowiązuje natychmiast.",
+        "unsubscribeEmailPill":"Adres e-mail",
+        "unsubscribeReasonsTitle":"Powiedz nam, dlaczego rezygnujesz (opcjonalnie)",
+        "You are sending messages too often":"Wysyłacie wiadomości zbyt często",
+        "Content about healthy food doesn't interest me":"Treści o zdrowej żywności nie są dla mnie interesujące",
+        "I do not recall signing up for the list":"Nie przypominam sobie zapisu na listę",
+        "Another reason":"Inny powód",
+
+        "Confirm unsubscribe":"Potwierdź rezygnację z subskrypcji",
+        "Proccesing":"Przetwarzanie...",
+        "Back to shop":"Wróć do sklepu",
+        "Back to the store":"Zmieniłem zdanie – wróć do sklepu",
+        "Go to the store":"Przejdź do sklepu",
+
+        "GDPR":"Informacja o przetwarzaniu danych (RODO)",
+        "Privacy Policy":"Polityka Prywatności",
+        "Newsletter Terms and Conditions":"Regulamin Newslettera",
+        "Contact the Data Protection Officer":"Kontakt z Inspektorem Ochrony Danych",
+
+
+        "Subscriber do not exists":"Subskrypcja nie istnieje",
+        "An unexpected error has occured":"Wystąpił niespodziewany błąd"
+    }
+}

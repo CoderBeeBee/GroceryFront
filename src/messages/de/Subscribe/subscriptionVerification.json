@@ -1,0 +1,43 @@
+{
+	"SubscriptionLayout": { "Healthy choices every day": "Jeden Tag gesunde Entscheidungen." },
+	"SubscriptionSuccess": {
+		"VERIFIED SUBSCRIPTION": "VERIFIZIERTES ABONNEMENT",
+		"All done": "Alles erledigt! Willkommen in unserer Community!",
+		"Description": "Ihr Abonnement wurde erfolgreich verifiziert und ist nun aktiv. Sie können nun alle Vorteile genießen, die auf Sie warten.",
+		"For you": "Was erwartet Sie?",
+		"Special offers": "Sonderangebote und Aktionen",
+		"Inspiration": "Inspiration und Rezepte für gesunde Mahlzeiten",
+		"News": "Neuigkeiten aus der Welt der Naturkost",
+		"Explore": "Entdecken Sie unseren Shop",
+		"Acknowledgments": "Vielen Dank, dass Sie bei uns sind!"
+	},
+	"SubscriptionVerified": {
+		"ADDRESS ALREADY CONFIRMED": "ADRESSE BEREITS BESTÄTIGT",
+		"Already Verified": "Ihr Abonnement wurde bereits verifiziert!",
+		"Description": "Diese E-Mail-Adresse wurde bereits erfolgreich verifiziert. Ihr Newsletter-Abonnement ist aktiv und muss nicht erneut verifiziert werden.",
+		"Everything ready!": "Alles ist bereit!",
+		"Verified": "Die E-Mail-Adresse ist bereits verifiziert",
+		"Active": "Ihr Newsletter-Abonnement bleibt aktiv",
+		"Dont need": "Sie müssen nichts weiter tun",
+		"Explore": "Zur Startseite",
+		"Acknowledgments": "Vielen Dank, dass Sie bei uns sind!"
+	},
+	"SubscriptionError": {
+		"LINK IS OUTDATED": "LINK IST VERALTET",
+		"Not verified": "Die E-Mail-Adresse konnte nicht verifiziert werden",
+		"Description": "Der Verifizierungslink ist ungültig oder abgelaufen. Keine Sorge – du kannst es erneut versuchen, um den E-Mail-Bestätigungsprozess abzuschließen.",
+		"For you": "Was kannst du tun?",
+		"Check": "Prüfe, ob du die aktuellste Nachricht mit dem Bestätigungslink hast.",
+		"Expired": "Wenn der Link abgelaufen ist, versuche, die Bestätigungsnachricht erneut anzufordern.",
+		"Contact": "Sollten weiterhin Probleme auftreten, wenden Sie sich bitte an unser Team – wir helfen Ihnen gerne weiter.",
+		"Back to Shop": "Zurück zum Shop",
+		"Acknowledgments": "Vielen Dank für Ihr Interesse an unserer Community!",
+		"Resend": "Erneut senden",
+		"The Activation Link has been resent": "Der Aktivierungslink wurde erneut gesendet",
+		"Invalid or expired token": "Ungültiges oder abgelaufenes Token",
+		"Invalid verification token": "Ungültiges Verifizierungstoken",
+		"An unexpected error has occurred": "Ein unerwarteter Fehler ist aufgetreten",
+		"Too many attempts": "Zu viele Versuche. Bitte versuche es später erneut",
+		"BrevoError": "Die Anmeldung für das Abonnement ist aufgrund eines vorübergehenden technischen Problems auf dem Server fehlgeschlagen. Bitte versuche es später erneut."
+	}
+}

@@ -17,6 +17,7 @@
 		"invalidCredentials": "Ungültige E-Mail-Adresse oder ungültiges Passwort.",
 		"userNotVerified": "Der Benutzer ist nicht verifiziert. Bitte überprüfen Sie Ihre E-Mails.",
 		"accountInactive": "Konto ist nicht aktiv.",
-		"An unexpected error has occured": "Es ist ein unerwarteter Fehler aufgetreten."
+		"An unexpected error has occured": "Es ist ein unerwarteter Fehler aufgetreten.",
+		"Too many attempts": "Zu viele Versuche. Bitte versuche es später erneut."
 	}
 }

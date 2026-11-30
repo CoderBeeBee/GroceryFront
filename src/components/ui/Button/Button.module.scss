@@ -21,7 +21,7 @@
 	}
 
 	&:disabled {
-		opacity: 0.5;
+		opacity: 0.6;
 		cursor: not-allowed;
 	}
 
@@ -39,11 +39,11 @@
 		box-shadow 0.3s ease-in;
 
 	&:hover {
-		background-color: var(--color-green-950);
+		background-color: var(--color-green-800);
 	}
 	&:focus-visible {
 		box-shadow: 0px 0px 1px 2px var(--secondary);
-		background-color: var(--color-green-950);
+		background-color: var(--color-green-800);
 	}
 }
 
@@ -70,10 +70,10 @@
 		box-shadow 0.3s ease-in;
 
 	&:hover {
-		background-color: var(--color-red-950);
+		background-color: var(--color-red-900);
 	}
 	&:focus-visible {
-		box-shadow: 0px 0px 1px 2px var(--color-red-950);
+		box-shadow: 0px 0px 1px 2px var(--color-red-900);
 		background-color: var(--color-red-800);
 	}
 }

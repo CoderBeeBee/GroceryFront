@@ -1,19 +1,20 @@
-.newsLetterWrapper {
+.subscribeWrapper {
 	display: flex;
 	flex-direction: column;
 	width: 100%;
 	height: 100%;
 	padding: 1rem;
-	.newsLetterForm {
+	.subscribeForm {
 		display: flex;
 		flex-direction: column;
-		padding: .3rem;
+		padding: 0.3rem;
 		gap: 2rem;
+		margin-bottom: 0.5rem;
 		background-color: var(--white);
-		// box-shadow: 0px 0px 1px 2px var(--color-green-800);
+
 		border-radius: var(--borderRadius_14);
 
-		.newsLetterInput {
+		.subscribeInput {
 			width: 100%;
 			padding: var(--padding_10);
 			color: var(--color-text);
@@ -28,45 +29,42 @@
 			}
 			&:focus {
 				background-color: var(--color-green-white-200);
-				// box-shadow: 0px 0px 1px 2px var(--primary);
 			}
 		}
-		.newsLetterButton {
+		.subscribeButton {
 			border-radius: var(--borderRadius_14);
 			align-self: stretch;
-			// width: 100%;
 		}
+	}
+	.subscribeFormError{
+		padding-left: 2rem;
+		color: var(--color-red-600);
+		font-size: var(--fontSize_14);
 	}
 }
 
 @media (width > 768px) {
-	.newsLetterWrapper {
+	.subscribeWrapper {
 		width: 50%;
-		.newsLetterForm {
-			
-
-			
-			.newsLetterButton {
+		.subscribeForm {
+			.subscribeButton {
 				border-radius: var(--borderRadius_14);
 				align-self: stretch;
-				// width: 100%;
 			}
 		}
 	}
 }
 @media (width > 1000px) {
-	.newsLetterWrapper {
+	.subscribeWrapper {
 		width: 50%;
 		max-width: 600px;
-		.newsLetterForm {
+		.subscribeForm {
 			flex-direction: row;
 
-			
-			.newsLetterButton {
+			.subscribeButton {
 				border-radius: var(--borderRadius_14);
 				align-self: stretch;
-                gap: 0 2rem;
-				// width: 100%;
+				gap: 0 2rem;
 			}
 		}
 	}

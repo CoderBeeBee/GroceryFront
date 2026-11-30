@@ -17,6 +17,7 @@
 		"invalidCredentials": "Invalid email or password.",
 		"userNotVerified": "User is not verified, check your email.",
 		"accountInactive": "Account not active.",
-		"An unexpected error has occured": "An unexpected error has occured."
+		"An unexpected error has occured": "An unexpected error has occured.",
+		"Too many attempts":"Too many attempts. Try again later."
 	}
 }

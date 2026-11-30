@@ -5,7 +5,7 @@ interface APIResponseMessageProps{
     children?:ReactNode
     className?:string
     
-    messageType?:string
+    messageType?:'error' | 'success'
 }
 
 const APIResponseMessage = ({children,className,messageType}:APIResponseMessageProps) => {

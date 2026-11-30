@@ -1,0 +1,121 @@
+.newsletterSkeleton {
+	background: var(--white);
+	border-radius: var(--borderRadius_24);
+	overflow: hidden;
+	box-shadow: 0 15px 50px rgba(53, 76, 55, 0.08);
+
+	.newsletterSkeletonContent {
+		display: flex;
+		flex-direction: column;
+
+		padding: 4rem 5.5rem;
+		text-align: center;
+
+		.newsletterSkeletonIcon {
+			background-color: #e5e7eb; // Dopasuj do palety szarości swojego projektu
+			border-radius: 50%;
+			width: 68px;
+			height: 68px;
+			margin: 0 auto 16px;
+			animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+		}
+
+		.newsletterSkeletonBadge {
+			width: 210px;
+			height: 26px;
+			border-radius: 999px;
+			margin: 16px auto 12px;
+		}
+		.newsletterSkeletonTitle {
+			width: 85%;
+			max-width: 420px;
+			height: 38px;
+			margin: 0 auto 16px;
+		}
+
+		.newsletterSkeletonDescriptionWrapper {
+			width: 100%;
+			max-width: 520px;
+			margin: 0 auto 24px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 8px;
+
+			.newsletterSkeletonTextLine {
+				width: 100%;
+				height: 18px;
+			}
+			.newsletterSkeletonTextLineShort {
+				width: 75%;
+				height: 18px;
+			}
+		}
+
+		.divider {
+			height: 1px;
+			background: #e6ebdd;
+			margin: 3rem 0;
+		}
+
+		.newsletterSkeletonSubtitle {
+			width: 220px;
+			height: 28px;
+			margin: 0 auto 20px;
+		}
+		.newsletterSkeletonBenefits {
+			display: flex;
+			flex-direction: column;
+			gap: 15px;
+			margin-bottom: 32px;
+			text-align: left;
+
+			.newsletterSkeletonBenefit {
+				display: flex;
+				align-items: center;
+				gap: 1.3rem;
+
+				.newsletterSkeletonEmoji {
+					width: 24px;
+					height: 24px;
+					border-radius: 6px;
+					flex-shrink: 0;
+				}
+				.newsletterSkeletonBenefitText {
+					width: 240px;
+					height: 20px;
+				}
+			}
+		}
+
+		.newsletterSkeletonButton {
+			width: 100%;
+
+			height: 52px;
+			margin: 28px auto 16px;
+			border-radius: var(--borderRadius_24);
+		}
+		.newsletterSkkeletonAcknowledgments {
+			max-width: 300px;
+			width: 100%;
+			height: 18px;
+			margin: 0 auto;
+		}
+	}
+}
+
+.skeleton {
+	background-color: #e5e7eb; // Dopasuj do palety szarości swojego projektu
+	border-radius: 8px;
+	animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.45;
+	}
+}

@@ -5,8 +5,10 @@ import useCarouselSlide from '@/src/hooks/useCarouselSlide'
 import ReviewsCard from '@/src/components/ui/ReviewsCard/ReviewsCard'
 import CarouselButton from '@/src/components/ui/CarouselButton/CarouselButton'
 import { reviewsType } from '../../../../types/reviews.type'
+import { use } from 'react'
 
-const ReviewsCarousel = ({ initialReviews }: { initialReviews: reviewsType[] }) => {
+const ReviewsCarousel = ({ reviewsPromise }: { reviewsPromise: Promise<reviewsType[]> }) => {
+	const initialReviews = use(reviewsPromise)
 	const {
 		trackRef,
 		translateX,
@@ -17,6 +19,7 @@ const ReviewsCarousel = ({ initialReviews }: { initialReviews: reviewsType[] }) 
 		nextSlide,
 		handleSwipeStart,
 		handleSwipeEnd,
+		canLoop,
 	} = useCarouselSlide<reviewsType, HTMLDivElement>({
 		data: initialReviews,
 	})
@@ -42,8 +45,9 @@ const ReviewsCarousel = ({ initialReviews }: { initialReviews: reviewsType[] }) 
 						})}
 				</div>
 			</div>
-			<CarouselButton type="prev" prevSlide={prevSlide} className={styles.reviewButtonPrev} />
-			<CarouselButton type="next" nextSlide={nextSlide} className={styles.reviewButtonNext} />
+
+			{canLoop && <CarouselButton type="prev" prevSlide={prevSlide} className={styles.reviewButtonPrev} />}
+			{canLoop && <CarouselButton type="next" nextSlide={nextSlide} className={styles.reviewButtonNext} />}
 		</div>
 	)
 }

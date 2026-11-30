@@ -112,4 +112,7 @@ const EnvelopeSVG = ({ className }: IconsProps) => (
 		</g>
 	</svg>
 )
+
+
+
 export { MenuSVG, SearchSVG, CloseSVG, CloseSVG2, SettingsSVG, EnvelopeSVG }

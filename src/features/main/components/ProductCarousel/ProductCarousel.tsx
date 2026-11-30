@@ -18,6 +18,7 @@ const ProductCarousel = () => {
 		nextSlide,
 		handleSwipeEnd,
 		handleSwipeStart,
+		canLoop,
 	} = useCarouselSlide({
 		data: carouselCardsData,
 	})
@@ -29,9 +30,7 @@ const ProductCarousel = () => {
 				onMouseDown={e => handleSwipeStart(e)}
 				onMouseUp={e => handleSwipeEnd(e)}
 				onTouchStart={e => handleSwipeStart(e)}
-				onTouchEnd={e => handleSwipeEnd(e)}
-				
-				>
+				onTouchEnd={e => handleSwipeEnd(e)}>
 				<div
 					ref={trackRef}
 					className={styles.cardTrack}
@@ -47,8 +46,8 @@ const ProductCarousel = () => {
 						})}
 				</div>
 			</div>
-			<CarouselButton type="prev" prevSlide={prevSlide} className={styles.productButtonPrev} />
-			<CarouselButton type="next" nextSlide={nextSlide} className={styles.productButtonNext} />
+			{canLoop && <CarouselButton type="prev" prevSlide={prevSlide} className={styles.productButtonPrev} />}
+			{canLoop && <CarouselButton type="next" nextSlide={nextSlide} className={styles.productButtonNext} />}
 		</div>
 	)
 }

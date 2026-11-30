@@ -4,6 +4,7 @@ import clsx from 'clsx'
 import { certificatesData, certificatesIcon, trustData, trustIcon } from '../../../data/trustData'
 import { Leaves2SVG } from '@/src/assets/icons/ShopIcons'
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 
 const TrustMetrics = () => {
 	const t = useTranslations('Metrics')
@@ -53,7 +54,7 @@ const TrustMetrics = () => {
 				</div>
 			</div>
 			<div className={styles.trustIndicators}>
-				
+				<Image src={'/images/background/trust.jpg'} alt='Women harvesting vegetables'  width={400} height={400} className={styles.trustIndicatorsImage}/>	
 				<div className={styles.trustContent}>
 					<h4 className={styles.trustTitle}>{t('Our Farm')}</h4>
 					<p className={styles.trustText}>{t('Work')}</p>

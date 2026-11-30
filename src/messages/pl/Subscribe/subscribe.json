@@ -1,0 +1,16 @@
+{
+	"Subscribe": {
+		"Title": "Otrzymuj co tydzień najnowsze promocje",
+		"Description": "Zapisz się, aby otrzymywać ekskluzywne oferty, informacje o nowościach i porady dotyczące zdrowego trybu życia bezpośrednio na swoją skrzynkę pocztową.",
+		"Placeholder": "Wpisz swój adres e-mail",
+		"Subscribe": "Subskrybuj",
+		"Success":"Subskrypcja została pomyślnie zakończona. Sprawdź swoją skrzynkę pocztową",
+		"Invalid email address": "Niepoprawny adres email",
+		"emailTooShort": "Adres email musi zawierać przynajmniej 6 znaków.",
+		"emailTooLong": "Adres email jest zbyt długi. Max 254 znaki.",
+		"BrevoError":"Nie udało się zapisać do subskrypcji z powodu chwilowego problemu technicznego po stronie serwera. Spróbuj ponownie później.",
+		"Subscription is active":"Subskrypcja jest aktywna",
+		"An unexpected error has occured":"Wystąpił nieoczekiwany błąd",
+		"Too many attempts":"Przekroczono limit prób. Spróbuj ponownie później."
+	}
+}

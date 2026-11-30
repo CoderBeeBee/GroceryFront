@@ -1,0 +1,43 @@
+{
+	"SubscriptionLayout": { "Healthy choices every day": "Zdrowe wybory każdego dnia." },
+	"SubscriptionSuccess": {
+		"VERIFIED SUBSCRIPTION": "SUBSKRYPCJA ZWERYFIKOWANA",
+		"All done": "Gotowe! Witamy w naszej społeczności!",
+		"Description": "Twoja subskrypcja została pomyślnie zweryfikowana i jest już aktywna. Możesz teraz korzystać ze wszystkich korzyści, które na Ciebie czekają.",
+		"For you": "Co na Ciebie czeka?",
+		"Special offers": "Specjalne oferty i promocje",
+		"Inspiration": "Inspiracje i przepisy na zdrowe posiłki",
+		"News": "Nowości ze świata naturalnej żywności",
+		"Explore": "Odkryj nasz sklep",
+		"Acknowledgments": "Dziękujemy, że jesteś z nami!"
+	},
+	"SubscriptionVerified": {
+		"ADDRESS ALREADY CONFIRMED": "ADRES JUŻ POTWIERDZONY",
+		"Already Verified": "Twoja subskrypcja została już zweryfikowana!",
+		"Description": "Ten adres e-mail został już wcześniej pomyślnie potwierdzony. Twoja subskrypcja newslettera jest aktywna i nie wymaga ponownej weryfikacji.",
+		"Everything ready!": "Wszystko gotowe!",
+		"Verified": "Adres e-mail jest już zweryfikowany",
+		"Active": "Subskrypcja newslettera pozostaje aktywna",
+		"Dont need": "Nie musisz wykonywać żadnych dodatkowych czynności",
+		"Explore": "Przejdź do strony głównej",
+		"Acknowledgments": "Dziękujemy, że jesteś z nami!"
+	},
+	"SubscriptionError": {
+		"LINK IS OUTDATED": "LINK NIEAKTUALNY",
+		"Not verified": "Nie udało się potwierdzić adresu e-mail",
+		"Description": "Link weryfikacyjny jest nieprawidłowy lub upłynął termin jego ważności. Nie martw się – możesz spróbować ponownie, aby dokończyć proces potwierdzania adresu e-mail.",
+		"For you": "Co możesz zrobić?",
+		"Check": "Sprawdź, czy korzystasz z najnowszej wiadomości z linkiem weryfikacyjnym.",
+		"Expired": "Jeśli link wygasł, spróbuj ponownie uzyskać wiadomość weryfikacyjną.",
+		"Contact": "W razie dalszych problemów skontaktuj się z naszym zespołem – chętnie pomożemy.",
+		"Back to Shop": "Wróć do sklepu",
+		"Acknowledgments": "Dziękujemy za zainteresowanie naszą społecznością!",
+		"Resend": "Wyślij ponownie",
+		"The Activation Link has been resent": "Link aktywacyjny został wysłany ponownie",
+		"Invalid or expired token": "Nieprawidłowy lub wygasły token",
+		"Invalid verification token": "Invalid verification token",
+		"An unexpected error has occurred": "Wystąpił nieoczekiwany błąd",
+		"Too many attempts": "Przekroczono limit prób. Spróbuj ponownie później",
+		"BrevoError":"Nie udało się zapisać do subskrypcji z powodu chwilowego problemu technicznego po stronie serwera. Spróbuj ponownie później."
+	}
+}

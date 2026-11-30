@@ -1,11 +1,11 @@
 import clsx from 'clsx'
 import ProductCarousel from '../ProductCarousel/ProductCarousel'
 import styles from './Categories.module.scss'
-import { useTranslations } from 'next-intl'
 import Badges from '@/src/components/ui/Badges/Badges'
 import { heroBadges, heroBadgesIcons } from '../../data/heroBadges'
-const Categories = () => {
-	const t = useTranslations('Categories')
+import { getTranslations } from 'next-intl/server'
+const Categories =async () => {
+	const t = await getTranslations('Categories')
 	return (
 		<section className={clsx('row', styles.categoriesSection)}>
 			<div className={styles.categoriesHeader}>

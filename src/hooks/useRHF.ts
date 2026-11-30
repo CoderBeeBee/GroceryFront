@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { FetchBaseQueryError } from '@reduxjs/toolkit/query'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { DefaultValues, FieldValues, SubmitHandler, useForm } from 'react-hook-form'
 import z from 'zod'
 
@@ -19,7 +19,12 @@ const useRHF = <T extends FieldValues>({ schema, defaultValues }: UseRHFProps<T>
 		defaultValues,
 	})
 
-	const { reset, setError } = methods
+	const {
+		reset,
+		setError,
+		clearErrors,
+		formState: { errors },
+	} = methods
 
 	const onSubmit =
 		(fn: (data: T) => Promise<{ message: string }>): SubmitHandler<T> =>
@@ -50,21 +55,46 @@ const useRHF = <T extends FieldValues>({ schema, defaultValues }: UseRHFProps<T>
 			}
 		}
 	const getErrorMessage = async (error: unknown) => {
-		let message
+		let message = 'An unexpected error has occured'
 
 		if (typeof error === 'object' && error !== null) {
 			const fetchError = error as FetchBaseQueryError
 			const data = fetchError.data
-
+			
 			if (data && typeof data === 'object') {
-				message = 'message' in data ? String(data.message) : 'An unexpected error has occured'
-			} else {
-				message = 'An unexpected error has occured'
+				if ('message' in data) {
+					message = String(data.message)
+				} else if ('error' in data) {
+					message = String(data.error)
+				} else {
+					message = 'An unexpected error has occurred'
+				}
 			}
 		}
 
 		return message
 	}
+
+	useEffect(() => {
+		if (!successMessage) return
+
+		const timeout = setTimeout(() => {
+			setSuccessMessage('')
+		}, 5000)
+
+		return () => clearTimeout(timeout)
+	}, [successMessage])
+
+	useEffect(() => {
+		if (!errors.root) return
+
+		const timeout = setTimeout(() => {
+			clearErrors('root')
+			reset()
+		}, 5000)
+
+		return () => clearTimeout(timeout)
+	}, [clearErrors, errors.root, reset])
 
 	return {
 		methods,

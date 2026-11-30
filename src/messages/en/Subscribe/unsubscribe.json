@@ -1,0 +1,27 @@
+{
+	"Unsubscribe": {
+		"unsubscribeTitle": "Unsubscribe from the newsletter",
+		"unsubscribeSubtitle": "We're sorry to see you go. Please confirm below that you no longer wish to receive information about eco-friendly products, recipes, and discounts.",
+		"unsubscribeTitleSuccess": "Unsubscribed from the newsletter",
+		"unsubscribeSubtitleSuccess": "Your email address <strong>{email}</strong> has been successfully removed from our mailing list. The change takes effect immediately.",
+		"unsubscribeEmailPill": "Email address",
+		"unsubscribeReasonsTitle": "Please tell us why you're resigning (optional)",
+		"You are sending messages too often": "You are sending messages too often",
+		"Content about healthy food does not interest me": "Content about healthy food doesn't interest me",
+		"I do not recall signing up for the list": "I don't recall signing up for the list",
+		"Another reason": "Another reason",
+		"Confirm unsubscribe": "Confirm unsubscribe",
+		"Proccesing": "Proccesing...",
+		"Back to shop": "Back to shop",
+		"Back to the store": "I've changed my mind — back to the store",
+
+        "GDPR":"Data Processing Notice (GDPR)",
+		"Go to the store": "Go to the store",
+		"Privacy Policy": "Privacy Policy",
+		"Newsletter Terms and Conditions": "Newsletter Terms and Conditions",
+		"Contact the Data Protection Officer": "Contact the Data Protection Officer",
+
+		"Subscriber do not exists": "Subscriber do not exists",
+		"An unexpected error has occured": "An unexpected error has occured"
+	}
+}

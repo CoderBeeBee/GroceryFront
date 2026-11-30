@@ -5,7 +5,8 @@ import BestSellers from '@/src/features/main/components/BestSellers/BestSellers'
 import Categories from '@/src/features/main/components/Categories/Categories'
 import Hero from '@/src/features/main/components/Hero/Hero'
 import TrustSection from '@/src/features/main/components/TrustSection/TrustSection'
-import NewsLetter from '@/src/features/main/components/NewsLetter/NewsLetter'
+import Subscribe from '@/src/features/subscribe/Subscribe/Subscribe'
+
 
 const Main = () => {
 	return (
@@ -17,7 +18,7 @@ const Main = () => {
 				<BestSellers />
 			</div>
 			<TrustSection />
-			<NewsLetter />
+			<Subscribe />
 		</main>
 	)
 }

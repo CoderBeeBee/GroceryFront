@@ -1,4 +1,4 @@
-import { MouseEvent, TouchEvent, useCallback, useEffect, useRef, useState } from 'react'
+import { MouseEvent, TouchEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 interface CarouselSlideProps<T> {
 	data: T[]
@@ -7,14 +7,34 @@ interface CarouselSlideProps<T> {
 const useCarouselSlide = <T, R extends HTMLElement = HTMLAnchorElement>({ data }: CarouselSlideProps<T>) => {
 	const [visible, setVisible] = useState(4)
 	const [isTransitioning, setIsTransitioning] = useState<boolean>(true)
-	const [currentIndex, setCurrentIndex] = useState(4)
 	const [currentWidth, setCurrentWidth] = useState<number>(0)
 	const [swipeStartX, setSwipeStartX] = useState<number>(0)
 
 	const observerRef = useRef<ResizeObserver | null>(null)
 	const trackRef = useRef<HTMLDivElement | null>(null)
-	const total = data && data.length
-	const extendedCards = data && [...data.slice(-visible), ...data, ...data.slice(0, visible)]
+	const isAnimatingRef = useRef<boolean>(false)
+
+	const total = data.length
+	// Czy w ogóle jest co przewijać?
+	const canLoop = total > visible
+	const clonesCount = canLoop ? visible : 0
+
+	const [currentIndex, setCurrentIndex] = useState(clonesCount)
+	const [prevResetKey, setPrevResetKey] = useState(`${clonesCount}-${total}`)
+
+	// ✅ Zamiast useEffect: aktualizacja stanu w trakcie renderowania
+	const resetKey = `${clonesCount}-${total}`
+	if (resetKey !== prevResetKey) {
+		setPrevResetKey(resetKey)
+		setIsTransitioning(false)
+		setCurrentIndex(clonesCount)
+	}
+
+	const extendedCards = useMemo(() => {
+		if (!total) return []
+		if (!canLoop) return data
+		return [...data.slice(-clonesCount), ...data, ...data.slice(0, clonesCount)]
+	}, [data, total, canLoop, clonesCount])
 
 	useEffect(() => {
 		const mq650 = window.matchMedia('(max-width: 649px)')
@@ -28,10 +48,8 @@ const useCarouselSlide = <T, R extends HTMLElement = HTMLAnchorElement>({ data }
 			else setVisible(4)
 		}
 
-		// Wywołaj raz przy montowaniu na kliencie
 		handleBreakpointChange()
 
-		// Nasłuchuj TYLKO przekroczenia progów, a nie każdego piksela
 		mq650.addEventListener('change', handleBreakpointChange)
 		mq1000.addEventListener('change', handleBreakpointChange)
 		mq1500.addEventListener('change', handleBreakpointChange)
@@ -43,9 +61,7 @@ const useCarouselSlide = <T, R extends HTMLElement = HTMLAnchorElement>({ data }
 		}
 	}, [])
 
-	// Zamiast slideRef + useEffect + handleObserve:
 	const slideRef = useCallback((node: R | null) => {
-		// Zawsze sprzątaj poprzedni obserwator
 		if (observerRef.current) {
 			observerRef.current.disconnect()
 			observerRef.current = null
@@ -68,47 +84,52 @@ const useCarouselSlide = <T, R extends HTMLElement = HTMLAnchorElement>({ data }
 		observerRef.current = observer
 	}, [])
 
+	// Obsługa zapętlenia po dojściu do klonów
 	useEffect(() => {
-		if (!isTransitioning) return
+		if (!canLoop) return
 
-		let timeout: ReturnType<typeof setTimeout> | undefined
-
-		if (currentIndex >= total + visible) {
-			timeout = setTimeout(() => {
+		if (currentIndex >= total + clonesCount) {
+			const timeout = setTimeout(() => {
 				setIsTransitioning(false)
-				setCurrentIndex(visible)
+				setCurrentIndex(clonesCount)
+				isAnimatingRef.current = false
 			}, 500)
-		} else if (currentIndex < visible) {
-			timeout = setTimeout(() => {
-				setIsTransitioning(false)
-				setCurrentIndex(total + visible - 1)
-			}, 500)
+			return () => clearTimeout(timeout)
 		}
 
-		return () => {
-			if (timeout) clearTimeout(timeout)
+		if (currentIndex < clonesCount) {
+			const timeout = setTimeout(() => {
+				setIsTransitioning(false)
+				setCurrentIndex(total + clonesCount - 1)
+				isAnimatingRef.current = false
+			}, 500)
+			return () => clearTimeout(timeout)
 		}
-	}, [currentIndex, isTransitioning, total, visible])
+
+		const unlockTimeout = setTimeout(() => {
+			isAnimatingRef.current = false
+		}, 300)
+		return () => clearTimeout(unlockTimeout)
+	}, [currentIndex, total, clonesCount, canLoop])
+
+	// Przywrócenie animacji po cichym przeskoku
 	useEffect(() => {
 		if (!isTransitioning) {
-			requestAnimationFrame(() => {
-				setIsTransitioning(true)
+			const raf = requestAnimationFrame(() => {
+				requestAnimationFrame(() => {
+					setIsTransitioning(true)
+				})
 			})
+			return () => cancelAnimationFrame(raf)
 		}
 	}, [isTransitioning])
 
 	const translateX = currentWidth * currentIndex
 
 	const getClientX = (e: MouseEvent | TouchEvent): number => {
-		if ('touches' in e && e.touches.length > 0) {
-			return e.touches[0].clientX
-		}
-		if ('changedTouches' in e && e.changedTouches.length > 0) {
-			return e.changedTouches[0].clientX
-		}
-		if ('clientX' in e) {
-			return e.clientX
-		}
+		if ('touches' in e && e.touches.length > 0) return e.touches[0].clientX
+		if ('changedTouches' in e && e.changedTouches.length > 0) return e.changedTouches[0].clientX
+		if ('clientX' in e) return e.clientX
 		return 0
 	}
 
@@ -118,25 +139,25 @@ const useCarouselSlide = <T, R extends HTMLElement = HTMLAnchorElement>({ data }
 
 	const handleSwipeEnd = (e: MouseEvent | TouchEvent) => {
 		const swipeEndX = getClientX(e)
-
 		const diff = +swipeEndX.toFixed(0) - +swipeStartX.toFixed(0)
 
-		if (diff > 60) {
-			prevSlide()
-		} else if (diff < -60) {
-			nextSlide()
-		}
+		if (diff > 60) prevSlide()
+		else if (diff < -60) nextSlide()
 
 		setSwipeStartX(0)
 	}
 
 	const nextSlide = () => {
-		if (!isTransitioning) return
+		if (!canLoop || isAnimatingRef.current) return
+		isAnimatingRef.current = true
+		setIsTransitioning(true)
 		setCurrentIndex(i => i + 1)
 	}
 
 	const prevSlide = () => {
-		if (!isTransitioning) return
+		if (!canLoop || isAnimatingRef.current) return
+		isAnimatingRef.current = true
+		setIsTransitioning(true)
 		setCurrentIndex(i => i - 1)
 	}
 
@@ -150,7 +171,7 @@ const useCarouselSlide = <T, R extends HTMLElement = HTMLAnchorElement>({ data }
 		extendedCards,
 		handleSwipeEnd,
 		handleSwipeStart,
-		// handleObserve,
+		canLoop,
 	}
 }
 

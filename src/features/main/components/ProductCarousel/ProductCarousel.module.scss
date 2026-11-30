@@ -10,8 +10,23 @@
 		max-width: 1600px;
 		height: 100%;
 		padding: 2rem;
-		overflow: hidden;
+		background: transparent;
 
+		overflow: hidden;
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+			z-index: 2;
+			background: linear-gradient(
+				to right,
+				var(--white) 0%,
+				transparent 3rem,
+				transparent calc(100% - 3rem),
+				var(--white) 100%
+			);
+		}
 		.cardTrack {
 			display: flex;
 			flex-direction: row;
@@ -22,9 +37,11 @@
 	}
 	.productButtonPrev {
 		transform: translate(100%, 100%);
+		z-index: 10;
 	}
 	.productButtonNext {
 		transform: translate(-100%, 100%);
+		z-index: 10;
 	}
 }
 @media (width > 768px) {
