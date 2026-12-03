@@ -1,43 +1,43 @@
 import { FacebookSVG, InstagramSVG, TwitterSVG, YouTubeSVG } from '@/src/assets/icons/SocialIcons'
 import styles from './SocialLinks.module.scss'
-import { ReactNode } from 'react'
-import { useTranslations } from 'next-intl'
+import {  ReactNode } from 'react'
+import { getSettings } from '@/src/api/getSettings'
+import { getTranslations } from 'next-intl/server'
 
 interface SocialLinksProps {
 	className?: string
 }
 
-interface SocialProps {
-	name: string
-	url: string
-	icon: ReactNode
-	ariaLabel: string
+const refractorSocialIcon: Record<string, () => ReactNode> = {
+	youtube: () => <YouTubeSVG />,
+	instagram: () => <InstagramSVG />,
+	tiktok: () => <TwitterSVG />,
+	facebook: () => <FacebookSVG />,
 }
 
-const socialLinks: SocialProps[] = [
-	{ name: 'YoutTube', url: 'https://www.youtube.com', icon: <YouTubeSVG />, ariaLabel: 'Youtube' },
-	{ name: 'Instagram', url: 'https://www.instagram.com', icon: <InstagramSVG />, ariaLabel: 'Instagram' },
-	{ name: 'X(Twitter)', url: 'https://www.x.com', icon: <TwitterSVG />, ariaLabel: 'X(Twitter)' },
-	{ name: 'Facebook', url: 'https://www.facebook.com', icon: <FacebookSVG />, ariaLabel: 'Facebook' },
-]
-
-const SocialLinks = ({ className }: SocialLinksProps) => {
-	const t = useTranslations("Social")
+const SocialLinks = async ({ className }: SocialLinksProps) => {
+	const t = await getTranslations('Social')
+	const { socialMedia } = await getSettings()
+	const socialLinks: Record<string, string> = socialMedia ? socialMedia : {}
+	
 	return (
 		<div className={styles.socialWrapper}>
 			<p className={styles.followUs}>{t('Follow')}:</p>
 			<div className={styles.linksWrapper}>
-				{socialLinks.map(social => (
-					<a
-						key={social.name}
-						href={social.url}
-						className={`${styles.socialLink} ${className ? className : ''}`}
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label={social.ariaLabel}>
-						{social.icon}
-					</a>
-				))}
+				{Object.entries(socialLinks).map(([key, url]) => {
+					const Icon = refractorSocialIcon[key]()
+					return (
+						<a
+							key={key}
+							href={url}
+							className={`${styles.socialLink} ${className ? className : ''}`}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={key}>
+							{Icon}
+						</a>
+					)
+				})}
 			</div>
 		</div>
 	)

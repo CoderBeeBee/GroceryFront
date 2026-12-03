@@ -1,13 +1,12 @@
 import CategoriesDropDown from '../CategoriesDropDown/CategoriesDropDown'
 import { closeMenu, expandMenu, onKeyDown, toggleDropDown, useMenuStore } from '@/src/store/useMenuStore'
 import clsx from 'clsx'
-
-import useWindowSize from '@/src/hooks/useWindowSize'
 import { toggleMenu } from '@/src/store/useMobileStore'
 import { useTranslations } from 'next-intl'
 import { ChevronDownSVG } from '@/src/assets/icons/ArrowsIcons'
 import { Link, usePathname } from '@/src/lib/i18n/navigation'
 import { MenuTypes } from '../../types/menu.types'
+import { useIsMobile } from '@/src/hooks/useMediaQuery'
 
 interface NavigationElementProps {
 	styles: Record<string, string>
@@ -19,12 +18,12 @@ const NavigationElement = ({ styles, item, index }: NavigationElementProps) => {
 	const t = useTranslations('Common')
 	const { activeIndex } = useMenuStore(state => state)
 
-	const { isMobile } = useWindowSize()
+	const isMobile = useIsMobile()
 	const pathname = usePathname()
 	const isActive = activeIndex === index
 	const activeRotate = activeIndex === index
 	const isActive2 = pathname === item.href && !activeIndex
-	
+
 	return (
 		<li className={clsx(styles.navigationElementWrapper, { [styles.activeDropdown]: isActive })}>
 			{item.categories ? (
@@ -74,7 +73,7 @@ const NavigationElement = ({ styles, item, index }: NavigationElementProps) => {
 					<span className={styles.title}>{t(item.titleKey)}</span>
 				</Link>
 			)}
-			
+
 			{item.categories?.length && <CategoriesDropDown data={item} styles={styles} index={index} />}
 		</li>
 	)

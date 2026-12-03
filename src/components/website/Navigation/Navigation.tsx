@@ -5,7 +5,6 @@ import MobileNav from './MobileNav/MobileNav'
 import styles from './Navigation.module.scss'
 import Hamburger from '../../../features/navigation/components/Hamburger/Hamburger'
 
-import useWindowSize from '@/src/hooks/useWindowSize'
 import LanguageSwitcher from '../../../features/localization/components/Language/LanguageSwitcher'
 
 import { toggleNavActions } from '@/src/store/useMenuStore'
@@ -19,9 +18,12 @@ import { toggleSearch } from '@/src/store/useSearchStore'
 import { Provider } from 'react-redux'
 import { store } from '@/src/lib/store'
 import clsx from 'clsx'
+import { useIsMobile, useWidthLess600 } from '@/src/hooks/useMediaQuery'
 
-const Navigation = () => {
-	const { isMobile, widthLess600 } = useWindowSize()
+const Navigation = ({ brandName }: { brandName: string }) => {
+	const isMobile = useIsMobile()
+	const widthLess600 = useWidthLess600()
+
 	const actionRef = useRef<HTMLDivElement | null>(null)
 	const [isScrollActive, setIsScrollActive] = useState<boolean>(false)
 	const [isTransform, setIsTransform] = useState<boolean>(false)
@@ -78,12 +80,14 @@ const Navigation = () => {
 					[styles.transformNavigation]: isTransform,
 				})}>
 				<div ref={actionRef} className={`row ${styles.navigationWrapper}`}>
-					<Logo  />
+					<Logo brandName={brandName} />
 					<DesktopNav />
 					<MobileNav />
 					<div className={`${styles.navActions}`}>
+						
 						<NavSearch />
 						{widthLess600 && (
+
 							<NavButton ariaLabel="Open search" fn={toggleSearch}>
 								{' '}
 								<SearchSVG />

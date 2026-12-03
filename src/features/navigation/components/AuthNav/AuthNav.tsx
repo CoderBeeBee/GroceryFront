@@ -1,9 +1,10 @@
 import ActionLink from '@/src/features/navigation/components/ActionLink/ActionLink'
 import styles from './AuthNav.module.scss'
-import useWindowSize from '@/src/hooks/useWindowSize'
+
+import { useIsMobile } from '@/src/hooks/useMediaQuery'
 
 const AuthNav = () => {
-	const { isMobile } = useWindowSize()
+	const  isMobile  = useIsMobile()
 	return (
 		<div className={`${styles.authNavWrapper}`}>
 			<ActionLink href="/sign-in" translation="AuthLink" styles={styles}>

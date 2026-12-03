@@ -3,12 +3,10 @@ import styles from './NavSearch.module.scss'
 import { SearchSVG } from '@/src/assets/icons/GeneralIcons'
 import CloseButton from '@/src/components/ui/CloseButton/CloseButton'
 import { closeList, toggleList, toggleSearch, useSearchStore } from '@/src/store/useSearchStore'
-import useWindowSize from '@/src/hooks/useWindowSize'
 import { Link, NavigationHref } from '@/src/lib/i18n/navigation'
 import { toggleNavActions } from '@/src/store/useMenuStore'
 import { ChangeEvent, useEffect, useState } from 'react'
 import useDebounce from '@/src/hooks/useDebounce'
-
 import { searchDataTypes } from '../../types/menu.types'
 import { FetchBaseQueryError } from '@reduxjs/toolkit/query'
 import { useTranslations } from 'next-intl'
@@ -17,7 +15,6 @@ import { useLazySearchProductQuery } from '@/src/api/RTKQuery/productApi'
 const NavSearch = () => {
 	const t = useTranslations('Search')
 	const slug = 'wisnia'
-	const { widthLess600 } = useWindowSize()
 	const { isOpen, isVisible, activeList, activeHeight } = useSearchStore()
 	const [value, setValue] = useState<string>('')
 	const debouncedValue = useDebounce(value, 500)
@@ -116,7 +113,7 @@ const NavSearch = () => {
 						{errorMessage && <span className={styles.elementSearchListLink}>{errorMessage}</span>}
 					</div>
 				</div>
-				{widthLess600 && <CloseButton handleClose={toggleSearch} ariaLabel="Close Search" />}
+				<CloseButton handleClose={toggleSearch} className={styles.hideCloseButton} ariaLabel="Close Search" />
 			</div>
 		</div>
 	)

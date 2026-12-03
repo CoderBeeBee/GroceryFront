@@ -2,14 +2,14 @@ import Image from 'next/image'
 import styles from './Logo.module.scss'
 import Link from 'next/link'
 import clsx from 'clsx'
-import { SITE_NAME } from '@/src/config/site'
 
 type LogoProps = {
 	showName?: boolean
 	className?: string
+	brandName: string
 }
 
-const Logo = ({ showName = true, className }: LogoProps) => {
+const Logo = ({ brandName, showName = true, className }: LogoProps) => {
 	return (
 		<div className={styles.logoContainer}>
 			<Link href="/" aria-label="CoderBee" title="CoderBee" className={`${styles.logoLink}`}>
@@ -25,7 +25,7 @@ const Logo = ({ showName = true, className }: LogoProps) => {
 					}}
 				/>
 			</Link>
-			{showName && <h2 className={clsx(styles.logoText, className)}>{SITE_NAME}</h2>}
+			{showName && <h2 className={clsx(styles.logoText, className)}>{brandName}</h2>}
 		</div>
 	)
 }

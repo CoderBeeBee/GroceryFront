@@ -50,7 +50,7 @@ const SubscribeForm = () => {
 						render={({ field: { onChange, value }, fieldState: { error } }) => {
 							return (
 								<input
-									type="text"
+									type="email"
 									id="email"
 									value={value}
 									onChange={e => {

@@ -1,13 +1,16 @@
 import { getProduct } from '@/src/api/getProduct'
 import { Metadata } from 'next/dist/lib/metadata/types/metadata-interface'
-import { SITE_NAME, SITE_URL } from '../site'
+import { SITE_URL } from '../site'
+import { getSiteName } from '@/src/api/getSettings'
+
+const brandName = await getSiteName()
 
 const globalMetaData: Metadata = {
 	metadataBase: new URL(SITE_URL),
 
 	title: {
-		default: `${SITE_NAME}`,
-		template: `%s | ${SITE_NAME}`,
+		default: `${brandName}`,
+		template: `%s | ${brandName}`,
 	},
 
 	description:
@@ -37,7 +40,7 @@ const globalMetaData: Metadata = {
 		type: 'website',
 		locale: 'pl_PL',
 		url: SITE_URL,
-		siteName: `${SITE_NAME}`,
+		siteName: `${brandName}`,
 		title: 'Świeże warzywa, owoce i domowe przetwory',
 		description: 'Świeże warzywa, owoce i domowe przetwory. Zamów naturalne produkty prosto do swojego domu.',
 		images: [
@@ -68,7 +71,7 @@ const generateMetadata = async (slug: string): Promise<Metadata> => {
 
 	if (!product) {
 		return {
-			title: `Produkt nie znaleziony | ${SITE_NAME}`,
+			title: `Produkt nie znaleziony | ${brandName}`,
 			robots: {
 				index: false,
 				follow: false,
@@ -76,7 +79,7 @@ const generateMetadata = async (slug: string): Promise<Metadata> => {
 		}
 	}
 
-	const title = `${product.name} - ${product.brand} | ${SITE_NAME}`
+	const title = `${product.name} - ${product.brand} | ${brandName}`
 	const des = product.description.length > 155 ? `${product.description.slice(0, 152)}...` : product.description
 	const description = `${des}, Price: ${product.price} ${product.currency}, ${product.inStock ? 'In stock' : 'Out of stock'}. Rating: ${product.rating}/5 stars. Buy now!`
 
@@ -91,7 +94,7 @@ const generateMetadata = async (slug: string): Promise<Metadata> => {
 		openGraph: {
 			type: 'website',
 			locale: 'pl_PL',
-			siteName: `${SITE_NAME}`,
+			siteName: `${brandName}`,
 			title,
 			description,
 			url: `${SITE_URL}/products/${product.slug}`,

@@ -2,7 +2,6 @@ import { closeMenu, expandMenu, toggleNavActions, toggleSubDropDown, useMenuStor
 import clsx from 'clsx'
 
 import SubDropDown from '../SubDropDown/SubDropDown'
-import useWindowSize from '@/src/hooks/useWindowSize'
 import { useTranslations } from 'next-intl'
 import { ChevronDownSVG } from '@/src/assets/icons/ArrowsIcons'
 import { MenuTypes } from '../../types/menu.types'
@@ -10,6 +9,7 @@ import Button from '@/src/components/ui/Button/Button'
 import { closeMobileMenu } from '@/src/store/useMobileStore'
 
 import Featured from '../Featured/Featured'
+import { useIsMobile } from '@/src/hooks/useMediaQuery'
 
 interface DropDownTypes {
 	data: MenuTypes
@@ -21,7 +21,7 @@ const CategoriesDropDown = ({ data, styles, index }: DropDownTypes) => {
 	const translation = data.titleKey === 'Shop' ? 'ShopMenu' : 'Discover'
 	const t = useTranslations(translation)
 	const { activeIndex, activeSubIndex } = useMenuStore(state => state)
-	const { isMobile } = useWindowSize()
+	const  isMobile  = useIsMobile()
 
 	const isActive = activeIndex === index
 
@@ -85,6 +85,7 @@ const CategoriesDropDown = ({ data, styles, index }: DropDownTypes) => {
 			{data && data.featured && !isMobile && <Featured {...data.featured} />}
 			{data && data.footer && (
 				<Button
+					
 					href={data.footer.href}
 					params={data.footer.slug}
 					variant="primary"
@@ -93,7 +94,7 @@ const CategoriesDropDown = ({ data, styles, index }: DropDownTypes) => {
 						closeMobileMenu()
 						toggleNavActions(null)
 					}}
-					className={styles.mobileFotterButton}>
+					className={styles.dropdownFooterButton}>
 					{t(data.footer.titleKey)}
 				</Button>
 			)}

@@ -2,8 +2,7 @@ import { ReactNode } from 'react'
 import styles from './Navbutton.module.scss'
 import { toggleNavActions, useMenuStore } from '@/src/store/useMenuStore'
 import clsx from 'clsx'
-
-import useWindowSize from '@/src/hooks/useWindowSize'
+import { useIsMobile } from '@/src/hooks/useMediaQuery'
 
 type NavButtonTypes = {
 	children: ReactNode
@@ -14,7 +13,7 @@ type NavButtonTypes = {
 
 const NavButton = ({ children, ariaLabel, index, fn }: NavButtonTypes) => {
 	const { activeIndex } = useMenuStore()
-	const { isMobile } = useWindowSize()
+	const  isMobile  = useIsMobile()
 	const isActive = activeIndex === index
 	return (
 		<button

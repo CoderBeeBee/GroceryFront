@@ -6,6 +6,7 @@
 	max-width: 700px;
 	padding: var(--padding_04);
 	.heroTopContent {
+		
 		.heroH1,
 		.heroH2 {
 			color: var(--color-green-950);
@@ -21,8 +22,6 @@
 		}
 		.heroP {
 			margin-top: 2rem;
-			// max-width: 450px;
-			// text-wrap: balance;
 			color: var(--color-text);
 			font-size: var(--fontSize_14);
 			font-weight: 500;
@@ -65,7 +64,7 @@
 
 @media (width > 768px) {
 	.heroTopWrapper {
-		margin-top: 0;
+		// margin-top: 0;
 		.heroTopContent {
 			.heroH1,
 			.heroH2 {
@@ -102,5 +101,21 @@
 				font-size: var(--fontSize_16);
 			}
 		}
+	}
+}
+
+
+@media (height <= 750px) {
+	.heroTopWrapper{
+		min-height: 100dvh;
+		margin-top: 4rem;
+		
+		
+	}
+}
+@media (height <= 400px) {
+	.heroTopWrapper{
+		
+		margin-top: 5rem;
 	}
 }

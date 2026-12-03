@@ -37,7 +37,7 @@
 		transform-origin: top right;
 		opacity: 0;
 		visibility: hidden;
-		border-radius: var(--borderRadius_20);
+		border-radius: var(--borderRadius_12);
 		box-shadow: 0px 0px 2px 1px var(--primary);
 		transition:
 			transform 0.3s ease-in-out,
@@ -64,11 +64,25 @@
 				background-color: var(--primary);
 			}
 		}
+		.selectedLanguage{
+			
+			background-color: var(--color-green-200);
+			
+		}
 	}
 
 	.active {
 		transform: scale(1);
 		opacity: 1;
 		visibility: visible;
+	}
+}
+
+@media (width >= 1200px) {
+	.langWrapper {
+		
+		.chevronSVG {
+			display: none;
+		}
 	}
 }

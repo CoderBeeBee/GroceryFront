@@ -15,23 +15,24 @@
 	transform: translateX(-100%);
 	z-index: 10001;
 	transition: all 0.5s ease-in-out;
+	overscroll-behavior: contain;
+	overflow: auto;
+	scrollbar-width: none;
 	.mobileNavWrapper {
 		display: flex;
 		flex-direction: column;
 		flex-grow: 1;
-		margin-bottom: 4rem;
+		padding-bottom: 5rem;
 		width: 100%;
 		max-width: 500px;
 		background-color: rgba(255, 255, 255, 0.2);
-		backdrop-filter: blur(5px);
 
-		
+		backdrop-filter: blur(5px);
 
 		.userWrapper {
 			padding: var(--padding_08);
 			margin-bottom: 2rem;
 		}
-		
 	}
 }
 
@@ -43,10 +44,9 @@
 	visibility: visible;
 	transform: translateX(0%);
 }
-.scrollMenu {
-	overflow-y: scroll;
-	scrollbar-width: none;
-}
+// .scrollMenu {
+// 	overflow-y: scroll;
+// }
 @media (width >= 1200px) {
 	.mobileNav {
 		display: none;

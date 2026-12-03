@@ -14,7 +14,7 @@ export const toggleSearch = () => {
 		useSearchStore.setState({ isVisible: false })
 		setTimeout(() => {
 			useSearchStore.setState({ isOpen: false })
-		}, 300)
+		}, 600)
 	} else {
 		useSearchStore.setState({ isOpen: true })
 		setTimeout(() => {

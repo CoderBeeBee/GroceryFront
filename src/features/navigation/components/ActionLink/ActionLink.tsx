@@ -5,7 +5,7 @@ import { toggleMenu } from '@/src/store/useMobileStore'
 import { toggleNavActions } from '@/src/store/useMenuStore'
 import { CreateAccountSVG, LoginSVG, LogoutSVG, ProfileSVG } from '@/src/assets/icons/AuthIcons'
 import { SettingsSVG } from '@/src/assets/icons/GeneralIcons'
-import useWindowSize from '@/src/hooks/useWindowSize'
+import { useIsMobile } from '@/src/hooks/useMediaQuery'
 
 interface LoginProps {
 	children: string
@@ -22,7 +22,7 @@ const refractorSVG: Record<string, (styles: Record<string, string>) => ReactNode
 }
 
 const ActionLink = ({ href, children, translation, styles }: LoginProps) => {
-	const { isMobile } = useWindowSize()
+	const  isMobile  = useIsMobile()
 	const t = useTranslations(translation)
 	return (
 		<Link

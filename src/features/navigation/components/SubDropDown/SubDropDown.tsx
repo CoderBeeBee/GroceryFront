@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import { AppPathnames, CategoriesTypes } from '../../types/menu.types'
 import { Link, NavigationHref } from '@/src/lib/i18n/navigation'
 import { closeMobileMenu } from '@/src/store/useMobileStore'
-import useWindowSize from '@/src/hooks/useWindowSize'
+import { useIsMobile } from '@/src/hooks/useMediaQuery'
 
 interface SubDropDownTypes {
 	data: CategoriesTypes[]
@@ -19,7 +19,7 @@ interface SubDropDownTypes {
 
 const SubDropDown = ({ data, params, href, index, styles, parentIndex, translation }: SubDropDownTypes) => {
 	const t = useTranslations(translation)
-	const { isMobile } = useWindowSize()
+	const isMobile = useIsMobile()
 	const { activeIndex, activeSubIndex } = useMenuStore()
 
 	const isActive = index === activeSubIndex && activeIndex === parentIndex

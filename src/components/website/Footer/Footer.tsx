@@ -4,17 +4,23 @@ import SocialLinks from '../../ui/SocialLinks/SocialLinks'
 import { dataMenu, shopMenu } from '@/src/features/navigation/data/dataMenu'
 import { Link, NavigationHref } from '@/src/lib/i18n/navigation'
 import clsx from 'clsx'
-import { useTranslations } from 'next-intl'
 
-const Footer = () => {
-	const t = useTranslations('Footer')
+import { getLocale, getTranslations } from 'next-intl/server'
+import { getSettings, getSiteName } from '@/src/api/getSettings'
+
+const Footer = async () => {
+	const t = await getTranslations('Footer')
+	const locale = await getLocale()
+	const name = await getSiteName()
+	const {description,company,contact} = await getSettings()
+	
 	const year = new Date().getFullYear()
 	return (
 		<div className={styles.footerContainer}>
 			<div className={clsx('row', styles.footerWrapper)}>
 				<div className={clsx(styles.footerBrand)}>
-					<Logo />
-					<p className={styles.footerInfo}>{t('Info')}</p>
+					<Logo brandName={name} />
+					<p className={styles.footerInfo}>{description[locale]}</p>
 					<SocialLinks />
 				</div>
 
@@ -77,13 +83,13 @@ const Footer = () => {
 					<div className={styles.footerBoxContent}>
 						<h3 className={styles.footerTitle}>{t('Contact us')}</h3>
 						<div>
-							<span>+48 777 777 777</span>
+							<span>{contact.phone}</span>
 						</div>
 						<div>
-							<span>coderBee@proton.me</span>
+							<span>{contact.email}</span>
 						</div>
 						<div>
-							<span>77 Coder Way, 77-777 Coder, Poland</span>
+							<span>{company.buildingNumber} {company.street}, {company.postalCode}, {company.country}</span>
 						</div>
 						<div>
 							<span>Mon - Fri : 8:00 - 16:00</span>
