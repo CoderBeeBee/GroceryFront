@@ -1,3 +1,29 @@
+.signInTextGroup {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	// width: 100%;
+
+	.signInTittle {
+		font-size: var(--fontSize_28);
+		font-weight: 400;
+		color: var(--color-text);
+	}
+	.signInText {
+		font-size: var(--fontSize_14);
+		color: var(--color-iron-400);
+
+		a {
+			font-weight: 600;
+			color: var(--primary);
+			transition: color 0.3s ease-in;
+
+			&:hover {
+				color: var(--color-green-950);
+			}
+		}
+	}
+}
 .formWrapper {
 	display: flex;
 	flex-direction: column;
@@ -21,5 +47,12 @@
 		&:hover {
 			color: var(--primary);
 		}
+	}
+}
+
+@media (width >= 900px) {
+	.signInTextGroup {
+		align-items: start;
+		align-self: start;
 	}
 }

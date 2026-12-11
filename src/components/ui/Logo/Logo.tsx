@@ -12,7 +12,7 @@ type LogoProps = {
 const Logo = ({ brandName, showName = true, className }: LogoProps) => {
 	return (
 		<div className={styles.logoContainer}>
-			<Link href="/" aria-label="CoderBee" title="CoderBee" className={`${styles.logoLink}`}>
+			<Link href="/" aria-label={brandName} className={`${styles.logoLink}`}>
 				<Image
 					loading="eager"
 					src="/images/logo/logoSVG.svg"

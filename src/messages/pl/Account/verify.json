@@ -1,0 +1,16 @@
+{
+	"VerifyAccount": {
+		"SUCCESS_TITLE": "Wszystko gotowe!",
+		"SUCCESS_DESCRIPTION": "Twoje konto jest już aktywne. Przenosimy Cię na stronę główną...",
+		"CONFIRM_TITLE": "Potwierdź swój adres e-mail",
+		"CONFIRM_DESCRIPTION": "Wprowadź 6-cyfrowy kod weryfikacyjny, który wysłaliśmy na następujący adres:",
+        "NOT_RECEIVE":"Nie otrzymałeś kodu? Sprawdź folder ze spamem lub",
+        "RESEND_CODE": "Wyślij kod ponownie",
+        "CODE_EXPIRED":"Twój kod weryfikacyjny stracił ważność. Wyślij go ponownie",
+        "TOO_MANY_ATTEMPTS":"Zbyt wiele prób. Spróbuj ponownie później.",
+        "INVALID_CODE":"Nieprawidłowy kod. Wyślij ponownie.",
+        "USER_VERIFIED":"Użytkownik został już zweryfikowany",
+        "An unexpected error has occurred": "Wystąpił nieoczekiwany błąd",
+		"RESEND_SUCCESS": "Kod aktywacyjny został wysłany ponownie"
+	}
+}

@@ -1,5 +1,8 @@
 const Layout = async ({ children }: LayoutProps<'/[locale]'>) => {
-	return <>{children}</>
+	return <>
+	
+	
+	{children}</>
 }
 
 export default Layout

@@ -3,17 +3,17 @@ import styles from './SubscribeForm.module.scss'
 import useRHF from '@/src/hooks/useRHF'
 import { Controller, FormProvider, useWatch } from 'react-hook-form'
 import APIResponseMessage from '@/src/components/ui/Form/ApiResponseMessage/ApiResponseMessage'
-import { useTranslations } from 'use-intl'
+import { useLocale, useTranslations } from 'use-intl'
 import { useEffect } from 'react'
 import Button from '@/src/components/ui/Button/Button'
-import { useSaveSubscriberMutation } from '@/src/api/RTKQuery/subscribeApi'
+import { useCreateSubscriberMutation } from '@/src/api/RTKQuery/subscribeApi'
 import { defaultSubscribeValues, subscribeSchema, subscribeType } from '../schemas/subscribeSchema'
 
 
 const SubscribeForm = () => {
 	const t = useTranslations('Subscribe')
-
-	const [saveSubscriber] = useSaveSubscriberMutation()
+	const locale = useLocale()
+	const [createSubscriber] = useCreateSubscriberMutation()
 	const { methods, onSubmit, successMessage } = useRHF<subscribeType>({
 		schema: subscribeSchema,
 		defaultValues: defaultSubscribeValues,
@@ -27,9 +27,9 @@ const SubscribeForm = () => {
 	} = methods
 
 	const [email] = useWatch({ control, name: 'email' })
-
-	const handleSubmitRequest = onSubmit(data => saveSubscriber(data).unwrap())
-
+	
+	const handleSubmitRequest = onSubmit(data => createSubscriber({email:data.email,locale}).unwrap())
+	
 	useEffect(() => {
 		if (email) clearErrors('root')
 

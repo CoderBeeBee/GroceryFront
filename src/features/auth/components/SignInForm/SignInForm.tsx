@@ -58,6 +58,12 @@ const SignInForm = () => {
 
 	return (
 		<FormProvider {...methods}>
+			<div className={styles.signInTextGroup}>
+				<h1 className={styles.signInTittle}>{t('Sign In')}</h1>
+				<p className={styles.signInText}>
+					{t(`Don't have an account?`)} <Link href="/create-account">{t('Sign Up')}</Link>
+				</p>
+			</div>
 			<form
 				className={clsx(styles.formWrapper)}
 				aria-busy={isSubmitting}

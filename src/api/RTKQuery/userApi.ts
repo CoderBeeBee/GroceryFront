@@ -34,7 +34,23 @@ export const userApi = createApi({
 				headers: { 'Content-type': 'application/json' },
 			}),
 		}),
+		verifyAccount: builder.mutation({
+			query:(data)=>({
+				url: `${USER_URL}/verify-account`,
+				method: 'POST',
+				headers: { 'Content-type': 'application/json' },
+				body: data,
+			})
+		}),
+		resendCode: builder.mutation({
+			query:(email)=>({
+				url: `${USER_URL}/resend-code`,
+				method: 'POST',
+				headers: { 'Content-type': 'application/json' },
+				body:{ email},
+			})
+		})
 	}),
 })
 
-export const { useCreateAccountMutation, useSignInMutation, useSignOutMutation } = userApi
+export const { useCreateAccountMutation, useSignInMutation, useSignOutMutation,useVerifyAccountMutation,useResendCodeMutation } = userApi

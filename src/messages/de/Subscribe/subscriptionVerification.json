@@ -37,7 +37,7 @@
 		"Invalid or expired token": "Ungültiges oder abgelaufenes Token",
 		"Invalid verification token": "Ungültiges Verifizierungstoken",
 		"An unexpected error has occurred": "Ein unerwarteter Fehler ist aufgetreten",
-		"Too many attempts": "Zu viele Versuche. Bitte versuche es später erneut",
+		"TOO_MANY_ATTEMPTS": "Zu viele Versuche. Bitte versuche es später erneut",
 		"BrevoError": "Die Anmeldung für das Abonnement ist aufgrund eines vorübergehenden technischen Problems auf dem Server fehlgeschlagen. Bitte versuche es später erneut."
 	}
 }

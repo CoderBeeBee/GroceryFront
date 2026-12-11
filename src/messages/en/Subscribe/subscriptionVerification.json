@@ -37,7 +37,7 @@
 		"Invalid or expired token": "Invalid or expired token",
 		"Invalid verification token": "Invalid verification token",
 		"An unexpected error has occurred": "An unexpected error has occurred",
-		"Too many attempts": "Too many attempts. Please try again later",
+		"TOO_MANY_ATTEMPTS": "Too many attempts. Please try again later",
 		"BrevoError":"We were unable to subscribe you due to a temporary technical issue on the server's end. Please try again later."
 		
 	}

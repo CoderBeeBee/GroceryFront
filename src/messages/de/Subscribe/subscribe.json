@@ -6,11 +6,11 @@
 		"Subscribe": "Abonnieren",
 		"Success": "Die Anmeldung wurde erfolgreich abgeschlossen. Bitte überprüfen Sie Ihre E-Mails.",
 		"Invalid email address": "Ungültige E-Mail-Adresse",
-		"emailTooShort": "Die E-Mail-Adresse muss mindestens 6 Zeichen enthalten.",
-		"emailTooLong": "Die E-Mail-Adresse ist zu lang. Max. 254 Zeichen.",
+		"EMAIL_TO_SHORT": "Die E-Mail-Adresse muss mindestens 6 Zeichen enthalten.",
+		"EMAIL_TO_LONG": "Die E-Mail-Adresse ist zu lang. Max. 254 Zeichen.",
 		"BrevoError":"Die Anmeldung für das Abonnement ist aufgrund eines vorübergehenden technischen Problems auf dem Server fehlgeschlagen. Bitte versuche es später erneut.",
 		"Subscription is active":"Ihr Abonnement ist aktiv",
 		"An unexpected error has occured":"Es ist ein unerwarteter Fehler aufgetreten.",
-		"Too many attempts":"Zu viele Versuche. Bitte versuche es später erneut."
+		"TOO_MANY_ATTEMPTS":"Zu viele Versuche. Bitte versuche es später erneut."
 	}
 }

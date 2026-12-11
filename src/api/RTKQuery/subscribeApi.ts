@@ -5,23 +5,23 @@ const SUBSCRIBE_URL = process.env.NEXT_PUBLIC_SUBSCRIBE_URL
 type SubscribeType = {
 	email: string
 	token: string
+	locale?: string
 }
 type SubscribeMessageType = {
 	message: string
 }
-type EmailType = Pick<SubscribeType, 'email'>
-
+type EmailType = Pick<SubscribeType, 'email' | 'locale'>
 
 export const subscribeApi = createApi({
 	reducerPath: 'subscribe',
 	baseQuery: fetchBaseQuery({ baseUrl: `${BASE_URL}` }),
 	endpoints: builder => ({
-		saveSubscriber: builder.mutation<SubscribeMessageType, EmailType>({
-			query: email => ({
-				url: `${SUBSCRIBE_URL}/save-subscriber`,
+		createSubscriber: builder.mutation<SubscribeMessageType, EmailType>({
+			query: ({ email, locale }) => ({
+				url: `${SUBSCRIBE_URL}/create-subscriber`,
 				method: 'POST',
 				headers: { 'Content-type': 'application/json' },
-				body: email,
+				body: { email, locale },
 			}),
 		}),
 		verifySubscriber: builder.mutation<SubscribeMessageType, SubscribeType>({
@@ -41,18 +41,18 @@ export const subscribeApi = createApi({
 			}),
 		}),
 		removeSubscriber: builder.mutation<SubscribeMessageType, SubscribeType>({
-			query: ({email, token }) => ({
+			query: ({ email, token }) => ({
 				url: `${SUBSCRIBE_URL}/unsubscribe`,
 				method: 'DELETE',
 				headers: { 'Content-type': 'application/json' },
-				body: {email, token },
+				body: { email, token },
 			}),
 		}),
 	}),
 })
 
 export const {
-	useSaveSubscriberMutation,
+	useCreateSubscriberMutation,
 	useVerifySubscriberMutation,
 	useResentVerificationEmailMutation,
 	useRemoveSubscriberMutation,

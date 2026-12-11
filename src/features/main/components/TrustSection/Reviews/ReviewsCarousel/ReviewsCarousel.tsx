@@ -9,6 +9,7 @@ import { use } from 'react'
 
 const ReviewsCarousel = ({ reviewsPromise }: { reviewsPromise: Promise<reviewsType[]> }) => {
 	const initialReviews = use(reviewsPromise)
+	
 	const {
 		trackRef,
 		translateX,

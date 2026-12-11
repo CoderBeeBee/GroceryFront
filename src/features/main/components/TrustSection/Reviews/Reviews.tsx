@@ -9,6 +9,7 @@ import getReviews from '@/src/api/getReviews'
 const Reviews = async () => {
 	const t = await getTranslations('Reviews')
 	const reviewsPromise = getReviews()
+	
 	return (
 		<div className={clsx('row', styles.reviewsWrapper)}>
 			<h3 className={styles.reviewsName}>{t('Title')}</h3>

@@ -1,7 +1,13 @@
-import SignIn from '@/src/components/auth/SignIn/SignIn'
+import Authorization from '@/src/components/auth/Authorization/Authorization'
+
+import SignInForm from '@/src/features/auth/components/SignInForm/SignInForm'
 
 const page = async () => {
-	return <SignIn />
+	return (
+		<Authorization>
+			<SignInForm />
+		</Authorization>
+	)
 }
 
 export default page

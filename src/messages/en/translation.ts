@@ -11,6 +11,7 @@ import language from './Language/language.json'
 import navcart from './Cart/navcart.json'
 import searchProduct from './SearchProduct/search.json'
 import createAccount from './Account/create.json'
+import verifyAccount from './Account/verify.json'
 import signin from './Account/signin.json'
 import social from './Social/social.json'
 import hero from './HomePage/hero.json'
@@ -53,8 +54,8 @@ const messages = {
 	...trustSection,
 	...subscribe,
 	...subscriptionVerification,
-	...unsubscribe
-	
+	...unsubscribe,
+	...verifyAccount,
 }
 
 export default messages

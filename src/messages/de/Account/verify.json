@@ -1,0 +1,16 @@
+{
+	"VerifyAccount": {
+		"SUCCESS_TITLE": "Alles erledigt!",
+		"SUCCESS_DESCRIPTION": "Dein Konto ist jetzt aktiv. Du wirst zur Startseite weitergeleitet...",
+		"CONFIRM_TITLE": "Bestätige deine E-Mail-Adresse",
+		"CONFIRM_DESCRIPTION": "Gib den 6-stelligen Bestätigungscode ein, den wir an folgende Adresse gesendet haben:",
+		"NOT_RECEIVE": "Hast du den Code nicht erhalten? Überprüfe deinen Spam-Ordner oder",
+		"RESEND_CODE": "Code erneut senden",
+		"CODE_EXPIRED": "Dein Bestätigungscode ist abgelaufen. Bitte erneut senden",
+		"TOO_MANY_ATTEMPTS": "Zu viele Versuche. Versuchen Sie es später erneut.",
+		"INVALID_CODE": "Ungültiger Code. Bitte erneut senden.",
+		"USER_VERIFIED": "Benutzer ist bereits verifiziert",
+		"An unexpected error has occurred": "Ein unerwarteter Fehler ist aufgetreten",
+		"RESEND_SUCCESS": "Der Aktivierungscode wurde erneut gesendet."
+	}
+}

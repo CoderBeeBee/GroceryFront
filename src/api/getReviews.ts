@@ -6,6 +6,7 @@ const getReviews = async () => {
 		const res = await fetch(`${BASE_URL}${REVIEWS_URL}/get-reviews`, {
 			next: { revalidate: 3600 },
 		})
+		
 		if (!res.ok) return []
 
 		const data = await res.json()

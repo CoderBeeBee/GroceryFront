@@ -37,7 +37,7 @@
 		"Invalid or expired token": "Nieprawidłowy lub wygasły token",
 		"Invalid verification token": "Invalid verification token",
 		"An unexpected error has occurred": "Wystąpił nieoczekiwany błąd",
-		"Too many attempts": "Przekroczono limit prób. Spróbuj ponownie później",
+		"TOO_MANY_ATTEMPTS": "Przekroczono limit prób. Spróbuj ponownie później",
 		"BrevoError":"Nie udało się zapisać do subskrypcji z powodu chwilowego problemu technicznego po stronie serwera. Spróbuj ponownie później."
 	}
 }

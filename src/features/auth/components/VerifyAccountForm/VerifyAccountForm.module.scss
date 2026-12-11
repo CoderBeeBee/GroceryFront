@@ -1,0 +1,80 @@
+.verifyAccountWrapper {
+	margin-top: 4rem;
+	.statusWrapper {
+		.successIcon {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 68px;
+			height: 68px;
+			margin: 0 auto 16px;
+			border-radius: var(--borderRadius_50);
+			background-color: var(--color-green-100);
+			color: var(--primary);
+
+			.successSVG {
+				width: 40px;
+				height: 40px;
+			}
+		}
+
+		.title {
+			color: var(--color-text);
+			font-size: var(--fontSize_28);
+			font-weight: 600;
+			text-align: center;
+		}
+		.description {
+			font-size: var(--fontSize_16);
+			color: var(--color-iron-600);
+			text-wrap: balance;
+			text-align: center;
+		}
+	}
+	.headerWrapper {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		margin-bottom: 2rem;
+		.title {
+			color: var(--color-text);
+			font-size: var(--fontSize_28);
+			text-align: center;
+			font-weight: 600;
+			text-wrap: balance;
+		}
+		.description {
+			font-size: var(--fontSize_16);
+			color: var(--color-iron-600);
+			text-wrap: balance;
+			text-align: center;
+		}
+	}
+	.formWrapper {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		max-width: 600px;
+	}
+	.footerWrapper {
+		display: flex;
+		flex-direction: column;
+
+		width: 100%;
+		gap: 1rem;
+
+		.helperText {
+			font-size: var(--fontSize_16);
+			color: var(--color-iron-600);
+			text-wrap: balance;
+			text-align: center;
+		}
+		.resendButton {
+			align-self: center;
+		}
+		.disabled {
+			min-width: 150px;
+			background-color: var(--color-iron-500);
+		}
+	}
+}

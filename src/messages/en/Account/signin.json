@@ -9,15 +9,15 @@
 		"Enter your password": "Enter your password",
 		"forgotPassword": "Forgot Password?",
 		"Invalid email address": "Invalid email address.",
-		"emailTooShort": "Email must have at least 6 characters.",
-		"emailTooLong": "The email is too long. Max 254 characters.",
-		"passwordTooShort": "Password must have at least 8 characters.",
-		"passwordTooLong": "The password is too long. Max 128 characters.",
+		"EMAIL_TO_SHORT": "Email must have at least 6 characters.",
+		"EMAIL_TO_LONG": "The email is too long. Max 254 characters.",
+		"PASSWORD_TO_SHORT": "Password must have at least 8 characters.",
+		"PASSWORD_TO_LONG": "The password is too long. Max 128 characters.",
 		"Logging": "Logging",
 		"invalidCredentials": "Invalid email or password.",
 		"userNotVerified": "User is not verified, check your email.",
 		"accountInactive": "Account not active.",
 		"An unexpected error has occured": "An unexpected error has occured.",
-		"Too many attempts":"Too many attempts. Try again later."
+		"TOO_MANY_ATTEMPTS":"Too many attempts. Try again later."
 	}
 }

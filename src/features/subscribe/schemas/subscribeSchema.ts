@@ -1,7 +1,7 @@
 import z from 'zod'
 
 export const subscribeSchema = z.object({
-	email: z.email().trim().min(6, { error: 'emailTooShort' }).max(254, { error: 'emailTooLong' }),
+	email: z.email().trim().min(6, { error: 'EMAIL_TO_SHORT' }).max(254, { error: 'EMAIL_TO_LONG' }),
 })
 
 export type subscribeType = z.infer<typeof subscribeSchema>

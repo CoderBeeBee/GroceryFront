@@ -7,9 +7,9 @@ import clsx from 'clsx'
 import { Link } from '@/src/lib/i18n/navigation'
 import RHFCheckbox from '@/src/components/ui/Form/RHFCheckbox/RHFCheckbox'
 import CheckMark from '@/src/components/ui/Form/CheckMark/CheckMark'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import AuthButton from '@/src/components/ui/Form/AuthButton/AuthButton'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import APIResponseMessage from '@/src/components/ui/Form/ApiResponseMessage/ApiResponseMessage'
 
 import { useRouter } from 'next/navigation'
@@ -19,7 +19,9 @@ import { useCreateAccountMutation } from '@/src/api/RTKQuery/userApi'
 const CreateAccountForm = () => {
 	const translation = 'CreateAccount'
 	const t = useTranslations(translation)
-	const { methods, onSubmit, successMessage } = useRHF<createAccountType>({
+	const [adressEmail,setAdressEmail]=useState<string>('')
+	const locale = useLocale()
+	const { methods, onSubmit } = useRHF<createAccountType>({
 		schema: createAccountSchema,
 		defaultValues: defaultAccountValues,
 	})
@@ -39,26 +41,43 @@ const CreateAccountForm = () => {
 		name: ['firstName', 'lastName', 'email', 'password', 'repeatPassword', 'consents'],
 	})
 
-	const handleSubmitRequest = onSubmit(data => createAccount(data).unwrap())
+	const handleSubmitRequest = onSubmit(data => {
+		const data2 = { ...data, locale }
+		setAdressEmail(data.email)
+
+		return createAccount(data2).unwrap()
+	})
 
 	useEffect(() => {
 		if (firstName || lastName || email || password || repeatPassword || consents) {
 			clearErrors('root')
 		}
 	}, [clearErrors, consents, email, firstName, lastName, password, repeatPassword])
+	
 
 	useEffect(() => {
 		if (isSuccess) {
 			const timer = setTimeout(() => {
-				router.replace('/')
-			}, 3000)
+				router.push(`/verify-account?email=${encodeURIComponent(adressEmail)}`)
+
+				
+			}, 100)
 
 			return () => clearTimeout(timer)
 		}
-	}, [isSuccess, router])
+	}, [adressEmail, isSuccess, router])
 
 	return (
 		<FormProvider {...methods}>
+			<div className={styles.createAccountTextGroup}>
+				<h1 className={styles.createAccountTitle}>{t('Create an account')}</h1>
+				<p className={styles.createAccountText}>
+					{t('Already have an account ?')}{' '}
+					<Link href="/sign-in" className={styles.createAccountLink}>
+						{t('Sign In')}
+					</Link>
+				</p>
+			</div>
 			<form
 				className={clsx(styles.formWrapper)}
 				aria-busy={isSubmitting}
@@ -114,15 +133,17 @@ const CreateAccountForm = () => {
 						<>
 							<CheckMark isChecked={consents} className={styles.checkMark} />
 							<span>
-								{t('I have read and understood the')} <Link href="/terms-and-conditions">{t('Terms')}</Link> {t('and')}{' '}
-								<Link href="/privacy-policy">{t('Privacy Policy')}</Link>
+								{t.rich('ACCEPT_TERMS', {
+									terms: chunks => <Link href="/terms-and-conditions">{chunks}</Link>,
+									privacy: chunks => <Link href="/privacy-policy">{chunks}</Link>,
+								})}
 							</span>
 						</>
 					</RHFCheckbox>
 				</div>
-				{(errors.root?.message || successMessage) && (
-					<APIResponseMessage messageType={successMessage ? 'success' : 'error'} className={styles.apiResponse}>
-						{errors.root?.message ? t(errors.root?.message) : t(successMessage)}
+				{errors.root?.message && (
+					<APIResponseMessage messageType="error" className={styles.apiResponse}>
+						{errors.root?.message && t(errors.root?.message)}
 					</APIResponseMessage>
 				)}
 				<AuthButton

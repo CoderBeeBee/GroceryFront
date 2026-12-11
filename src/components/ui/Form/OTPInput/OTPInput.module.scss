@@ -1,0 +1,33 @@
+.otpInputWrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+	.inputOTP {
+		width: 40px;
+		height: 40px;
+		max-width: min-content;
+		padding: 0.8rem;
+		text-align: center;
+		font-size: var(--fontSize_28);
+		border-radius: var(--borderRadius_24);
+		corner-shape: squircle;
+		background-color: var(--color-green-100);
+		outline: none;
+        transition: box-shadow .3s ease-in-out;
+
+		&:focus {
+			box-shadow:
+				0 0 5px 3px var(--color-green-300),
+				inset 0 0 1px 2px var(--color-green-600);
+		}
+	}
+	.inputError {
+		&:focus {
+			box-shadow:
+				0 0 5px 3px var(--color-red-300),
+				inset 0 0 1px 2px var(--color-red-600);
+		}
+	}
+}

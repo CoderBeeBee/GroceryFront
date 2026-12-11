@@ -1,3 +1,27 @@
+.createAccountTextGroup {
+	display: flex;
+	flex-direction: column;
+
+	.createAccountTitle {
+		font-size: var(--fontSize_28);
+		font-weight: 400;
+		color: var(--color-text);
+	}
+	.createAccountText {
+		font-size: var(--fontSize_14);
+		color: var(--color-iron-400);
+
+		.createAccountLink {
+			font-weight: 600;
+			color: var(--primary);
+			transition: color 0.3s ease-in;
+
+			&:hover {
+				color: var(--color-green-950);
+			}
+		}
+	}
+}
 .formWrapper {
 	display: flex;
 	flex-direction: column;
@@ -10,5 +34,10 @@
 		align-items: center;
 		gap: 1rem;
 		margin-bottom: 2rem;
+	}
+}
+@media (width >= 900px) {
+	.createAccountTextGroup {
+		align-self: start;
 	}
 }

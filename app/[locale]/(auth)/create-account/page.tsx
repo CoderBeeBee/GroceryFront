@@ -1,9 +1,13 @@
-import CreateAccount from "@/src/components/auth/CreateAccount/CreateAccount"
+import Authorization from "@/src/components/auth/Authorization/Authorization"
+
+import CreateAccountForm from "@/src/features/auth/components/CreateAccountForm/CreateAccountForm"
 
 
 const page = () => {
   return (
-    <CreateAccount/>
+    <Authorization>
+      <CreateAccountForm/>
+    </Authorization>
   )
 }
 

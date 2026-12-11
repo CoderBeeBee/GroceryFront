@@ -1,0 +1,16 @@
+{
+	"VerifyAccount": {
+		"SUCCESS_TITLE": "You're all set!",
+		"SUCCESS_DESCRIPTION": "Your account is now active. Taking you to the home page...",
+		"CONFIRM_TITLE": "Confirm your email address",
+		"CONFIRM_DESCRIPTION": "Enter the 6-digit verification code we sent to the following address:",
+        "NOT_RECEIVE":"Didn't receive the code? Check your spam folder or",
+        "RESEND_CODE": "Resend code",
+        "CODE_EXPIRED":"Your verification code has expired. Please Resend",
+        "TOO_MANY_ATTEMPTS":"Too many attempts. Try again later.",
+        "INVALID_CODE":"Invalid code. Please resend.",
+        "USER_VERIFIED":"User is already verified",
+        "An unexpected error has occurred":"An unexpected error has occurred",
+        "RESEND_SUCCESS":"The activation code has been resent."
+	}
+}
