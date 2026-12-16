@@ -59,7 +59,7 @@ export const userApi = baseApi.injectEndpoints({
 				body: data,
 			}),
 		}),
-		resendCode: builder.mutation({
+		resendCode: builder.mutation<messageResponseType,string|null>({
 			query: (email: string) => ({
 				url: `${USER_URL}/resend-code`,
 				method: 'POST',

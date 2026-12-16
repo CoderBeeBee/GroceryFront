@@ -1,5 +1,6 @@
+import Unsubscribe from '@/src/features/subscribe/components/Unsubscribe/Unsubscribe';
 import SubscriptionLayout from '@/src/features/subscribe/components/VerifySubLayout/VerifySubLayout'
-import Unsubscribe from '@/src/features/subscribe/Unsubscribe/Unsubscribe'
+
 import { redirect } from '@/src/lib/i18n/navigation'
 import { getLocale } from 'next-intl/server'
 

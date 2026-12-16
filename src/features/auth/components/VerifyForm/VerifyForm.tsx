@@ -1,6 +1,6 @@
 'use client'
 import useRHF from '@/src/hooks/useRHF'
-import styles from './VerifyAccountForm.module.scss'
+import styles from './VerifyForm.module.scss'
 import { Controller, FormProvider } from 'react-hook-form'
 import clsx from 'clsx'
 import { useResendCodeMutation, useVerifyAccountMutation } from '@/src/api/RTKQuery/userApi'
@@ -45,6 +45,7 @@ const VerifyForm = () => {
 
 	const handleResendCode = async () => {
 		try {
+			// if(!email) return
 			const res = await resendCode(email).unwrap()
 
 			if (res && res.message) setSuccessMessage(res.message)
