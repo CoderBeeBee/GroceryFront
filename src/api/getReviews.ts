@@ -4,7 +4,7 @@ const getReviews = async () => {
 
 	try {
 		const res = await fetch(`${BASE_URL}${REVIEWS_URL}/get-reviews`, {
-			next: { revalidate: 3600 },
+			next: { revalidate: 3600,tags:['reviews'] },
 		})
 		
 		if (!res.ok) return []

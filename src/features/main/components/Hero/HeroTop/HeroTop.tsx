@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import styles from './HeroTop.module.scss'
-import Button from '@/src/components/ui/Button/Button'
+import Button from '@/src/components/Button/Button'
 import { useTranslations } from 'next-intl'
 
 const HeroTop = () => {
@@ -14,19 +14,10 @@ const HeroTop = () => {
 			</div>
 
 			<div className={clsx(styles.heroTopLinks)}>
-				<Button 
-				variant="primary" 
-				
-				href={`/shop`} 
-				ariaLabel={t('ariaShop')}>
+				<Button variant="primary" href={`/shop`} ariaLabel={t('ariaShop')}>
 					{t('shopNow')}
 				</Button>
-				<Button
-					variant="secondary"
-					
-					href={`/shop/[category]`}
-					params="all-products"
-					ariaLabel={t('ariaExplore')}>
+				<Button variant="secondary" href={`/shop/[category]`} params="all-products" ariaLabel={t('ariaExplore')}>
 					{t('exploreProd')}
 				</Button>
 			</div>

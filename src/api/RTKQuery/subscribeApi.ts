@@ -1,5 +1,5 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL
+
+import { baseApi } from './baseApi'
 const SUBSCRIBE_URL = process.env.NEXT_PUBLIC_SUBSCRIBE_URL
 
 type SubscribeType = {
@@ -7,44 +7,42 @@ type SubscribeType = {
 	token: string
 	locale?: string
 }
-type SubscribeMessageType = {
+type ResponseMessageType = {
 	message: string
 }
 type EmailType = Pick<SubscribeType, 'email' | 'locale'>
 
-export const subscribeApi = createApi({
-	reducerPath: 'subscribe',
-	baseQuery: fetchBaseQuery({ baseUrl: `${BASE_URL}` }),
+export const subscribeApi = baseApi.injectEndpoints({
 	endpoints: builder => ({
-		createSubscriber: builder.mutation<SubscribeMessageType, EmailType>({
+		createSubscriber: builder.mutation<ResponseMessageType, EmailType>({
 			query: ({ email, locale }) => ({
 				url: `${SUBSCRIBE_URL}/create-subscriber`,
 				method: 'POST',
-				headers: { 'Content-type': 'application/json' },
+
 				body: { email, locale },
 			}),
 		}),
-		verifySubscriber: builder.mutation<SubscribeMessageType, SubscribeType>({
+		verifySubscriber: builder.mutation<ResponseMessageType, SubscribeType>({
 			query: ({ email, token }) => ({
 				url: `${SUBSCRIBE_URL}/verify-subscription`,
 				method: 'POST',
-				headers: { 'Content-type': 'application/json' },
+
 				body: { email, token },
 			}),
 		}),
-		resentVerificationEmail: builder.mutation<SubscribeMessageType, SubscribeType>({
+		resentVerificationEmail: builder.mutation<ResponseMessageType, SubscribeType>({
 			query: ({ email, token }) => ({
 				url: `${SUBSCRIBE_URL}/resent-email`,
 				method: 'POST',
-				headers: { 'Content-type': 'application/json' },
+
 				body: { email, token },
 			}),
 		}),
-		removeSubscriber: builder.mutation<SubscribeMessageType, SubscribeType>({
+		removeSubscriber: builder.mutation<ResponseMessageType, SubscribeType>({
 			query: ({ email, token }) => ({
 				url: `${SUBSCRIBE_URL}/unsubscribe`,
 				method: 'DELETE',
-				headers: { 'Content-type': 'application/json' },
+
 				body: { email, token },
 			}),
 		}),

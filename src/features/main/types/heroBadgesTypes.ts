@@ -1,4 +1,4 @@
-import { BaseBadge } from '@/src/components/ui/Badges/types/Badges.types'
+import { BaseBadge } from '@/src/components/Badges/types/Badges.types'
 
 export type HeroEntityType = 'Organic' | 'Fresh' | 'Fast'
 

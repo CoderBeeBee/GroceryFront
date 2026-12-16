@@ -1,17 +1,15 @@
-import Authorization from "@/src/components/auth/Authorization/Authorization"
-import VerifyAccountForm from "@/src/features/auth/components/VerifyAccountForm/VerifyAccountForm"
-import { Suspense } from "react"
-
+import Authorization from '@/src/features/auth/components/AuthLayout/AuthLayout'
+import VerifyForm from '@/src/features/auth/components/VerifyForm/VerifyForm'
+import { Suspense } from 'react'
 
 const page = () => {
-  return (
-    <Authorization>
-      <Suspense fallback={<div>Loading...</div>}>
-
-        <VerifyAccountForm/>
-      </Suspense>
-    </Authorization>
-  )
+	return (
+		<Authorization>
+			<Suspense fallback={<div>Loading...</div>}>
+				<VerifyForm />
+			</Suspense>
+		</Authorization>
+	)
 }
 
 export default page

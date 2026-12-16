@@ -1,30 +1,24 @@
-import { setupListeners } from '@reduxjs/toolkit/query'
+
 import { useDispatch } from 'react-redux'
 import { configureStore } from '@reduxjs/toolkit'
+import { baseApi } from '../api/RTKQuery/baseApi'
 
-import { userApi } from '../api/RTKQuery/userApi'
-import { reviewsApi } from '../api/RTKQuery/reviewsApi'
-import { productApi } from '../api/RTKQuery/productApi'
-import { subscribeApi } from '../api/RTKQuery/subscribeApi'
-
-export const store = configureStore({
+export const store = ()=>{
+	return configureStore({
 	reducer: {
-		[productApi.reducerPath]: productApi.reducer,
-		[userApi.reducerPath]: userApi.reducer,
-		[reviewsApi.reducerPath]: reviewsApi.reducer,
-		[subscribeApi.reducerPath]: subscribeApi.reducer,
+		[baseApi.reducerPath]: baseApi.reducer,
+		
 	},
 	middleware: getDefaultMiddleware =>
 		getDefaultMiddleware()
-			.concat(productApi.middleware)
-			.concat(userApi.middleware)
-			.concat(reviewsApi.middleware)
-			.concat(subscribeApi.middleware),
+			.concat(baseApi.middleware)
+			
 })
+}
 
-export type AppDispatch = typeof store.dispatch
-
+export type AppStore = ReturnType<typeof store>
+export type AppDispatch = AppStore['dispatch']
 export const useAppDispatch = () => useDispatch<AppDispatch>()
 
-setupListeners(store.dispatch)
-export type RootState = ReturnType<typeof store.getState>
+// setupListeners(store.dispatch)
+export type RootState = ReturnType<AppStore['getState']>

@@ -4,14 +4,12 @@ import styles from './SignInForm.module.scss'
 import { useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/src/lib/i18n/navigation'
 import clsx from 'clsx'
-import RHFInput from '@/src/components/ui/Form/RHFInput/RHFInput'
-import AuthButton from '@/src/components/ui/Form/AuthButton/AuthButton'
-import APIResponseMessage from '@/src/components/ui/Form/ApiResponseMessage/ApiResponseMessage'
+import RHFInput from '@/src/components/RHFInput/RHFInput'
+import FormButton from '@/src/components/FormButton/FormButton'
+import APIResponseMessage from '@/src/components/ui/ApiResponseMessage/ApiResponseMessage'
 import { defaultSignInValues, signInSchema, signInType } from '../../schemas/signInSchema'
 import useRHF from '@/src/hooks/useRHF'
-
 import { useEffect } from 'react'
-import { setSignIn } from '@/src/store/useAuthStore'
 import { useSignInMutation } from '@/src/api/RTKQuery/userApi'
 
 const SignInForm = () => {
@@ -34,11 +32,11 @@ const SignInForm = () => {
 	const [email, password] = useWatch({ control, name: ['email', 'password'] })
 
 	const onSubmit = async (data: signInType) => {
-		const res = await signIn(data).unwrap()
+		 await signIn(data).unwrap()
 
-		if (res) {
-			setSignIn(res)
-		}
+		// if (res) {
+		// 	setSignIn(res)
+		// }
 	}
 	useEffect(() => {
 		if (isSuccess) {
@@ -100,9 +98,9 @@ const SignInForm = () => {
 						{errors.root?.message ? t(errors.root?.message) : t(successMessage)}
 					</APIResponseMessage>
 				)}
-				<AuthButton isSubmitting={isSubmitting} type="submit" ariaLabel={isSubmitting ? t('Logging') : t('Sign In')}>
+				<FormButton isSubmitting={isSubmitting} type="submit" ariaLabel={isSubmitting ? t('Logging') : t('Sign In')}>
 					{isSubmitting ? t('Logging') : t('Sign In')}
-				</AuthButton>
+				</FormButton>
 			</form>
 		</FormProvider>
 	)

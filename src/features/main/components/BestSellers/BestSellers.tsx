@@ -1,10 +1,10 @@
 import clsx from 'clsx'
 import styles from './BestSellers.module.scss'
-import Button from '@/src/components/ui/Button/Button'
+import Button from '@/src/components/Button/Button'
 import ProductCard from '@/src/features/products/components/ProductCard/ProductCard'
 import { useTranslations } from 'next-intl'
 import { topPicksData } from '../../data/topPicksData'
-import HotDeals from '@/src/components/ui/HotDeals/HotDeals'
+import HotDeals from '@/src/components/HotDeals/HotDeals'
 import { dealsData } from '../../data/dealsData'
 
 const BestSellers = () => {

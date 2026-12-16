@@ -1,7 +1,7 @@
 import {  getSiteName } from '@/src/api/getSettings'
-import Footer from '@/src/components/website/Footer/Footer'
-import Navigation from '@/src/components/website/Navigation/Navigation'
 import { globalMetaData } from '@/src/config/metadata/metadata'
+import Footer from '@/src/features/footer/Footer'
+import Navigation from '@/src/features/navigation/components/Navigation/Navigation'
 
 export const metadata = globalMetaData
 

@@ -5,7 +5,7 @@ import SubDropDown from '../SubDropDown/SubDropDown'
 import { useTranslations } from 'next-intl'
 import { ChevronDownSVG } from '@/src/assets/icons/ArrowsIcons'
 import { MenuTypes } from '../../types/menu.types'
-import Button from '@/src/components/ui/Button/Button'
+import Button from '@/src/components/Button/Button'
 import { closeMobileMenu } from '@/src/store/useMobileStore'
 
 import Featured from '../Featured/Featured'
@@ -21,7 +21,7 @@ const CategoriesDropDown = ({ data, styles, index }: DropDownTypes) => {
 	const translation = data.titleKey === 'Shop' ? 'ShopMenu' : 'Discover'
 	const t = useTranslations(translation)
 	const { activeIndex, activeSubIndex } = useMenuStore(state => state)
-	const  isMobile  = useIsMobile()
+	const isMobile = useIsMobile()
 
 	const isActive = activeIndex === index
 
@@ -85,7 +85,6 @@ const CategoriesDropDown = ({ data, styles, index }: DropDownTypes) => {
 			{data && data.featured && !isMobile && <Featured {...data.featured} />}
 			{data && data.footer && (
 				<Button
-					
 					href={data.footer.href}
 					params={data.footer.slug}
 					variant="primary"

@@ -1,7 +1,7 @@
 import { toggleMenu } from '@/src/store/useMobileStore'
 import styles from './Hamburger.module.scss'
 import { MenuSVG } from '@/src/assets/icons/GeneralIcons'
-import NavButton from '@/src/components/ui/NavButton/NavButton'
+import NavButton from '@/src/components/NavButton/NavButton'
 
 const Hamburger = () => {
 	return (

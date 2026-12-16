@@ -1,10 +1,10 @@
-import Button from '@/src/components/ui/Button/Button'
+import Button from '@/src/components/Button/Button'
 import styles from './TrustCTA.module.scss'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 
 const TrustCTA = () => {
-    const t = useTranslations('CTA')
+	const t = useTranslations('CTA')
 	return (
 		<div className={clsx('row', styles.trustCTAWrapper)}>
 			<h3 className={styles.trustCTATitle}>
@@ -12,7 +12,7 @@ const TrustCTA = () => {
 			</h3>
 			<div className={styles.trustCTABox}>
 				<span className={styles.trustCTAText}>{t('Choose')}</span>
-				<Button href="/shop" size='xs' ariaLabel="Go to Shop" className={styles.ctaButton}>
+				<Button href="/shop" size="xs" ariaLabel="Go to Shop" className={styles.ctaButton}>
 					{t('Shop Now')}
 				</Button>
 			</div>

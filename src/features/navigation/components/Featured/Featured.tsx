@@ -1,4 +1,4 @@
-import Button from '@/src/components/ui/Button/Button'
+import Button from '@/src/components/Button/Button'
 import styles from './Featured.module.scss'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'

@@ -1,0 +1,48 @@
+.authWrapper {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	width: 100%;
+	min-height: 100dvh;
+
+	.authBackground {
+		display: none;
+		width: 100%;
+		background-image: url('/images/hero/groceryWebp.webp');
+		background-size: cover;
+		background-position: center;
+	}
+
+	.authFormWrapper {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+		min-height: 100dvh;
+		padding: var(--padding_12);
+		background-color: var(--authBackground);
+
+		.logoWrapper {
+			display: flex;
+			margin: 3rem 0;
+			width: 100%;
+			justify-content: center;
+			align-items: center;
+		}
+
+		
+	}
+}
+
+@media (width >= 900px) {
+	.authWrapper {
+		.authBackground {
+			display: flex;
+		}
+		.authFormWrapper {
+			max-width: 600px;
+			padding: 0 3rem;
+			
+		}
+	}
+}

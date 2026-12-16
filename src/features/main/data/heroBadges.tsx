@@ -1,8 +1,6 @@
-
 import { DeliverySVG, Farm2SVG, Oragnic1SVG } from '@/src/assets/icons/CardsIcons'
-import { BadgeIcons, BaseBadge } from '@/src/components/ui/Badges/types/Badges.types'
+import { BadgeIcons, BaseBadge } from '@/src/components/Badges/types/Badges.types'
 import { HeroEntityType } from '../types/heroBadgesTypes'
-
 
 export const heroBadges = [
 	{
@@ -22,7 +20,7 @@ export const heroBadges = [
 	},
 ] satisfies BaseBadge[]
 
-export const heroBadgesIcons: BadgeIcons< HeroEntityType> = {
+export const heroBadgesIcons: BadgeIcons<HeroEntityType> = {
 	Organic: styles => <Oragnic1SVG className={styles.icons} />,
 	Fresh: styles => <Farm2SVG className={styles.icons} />,
 	Fast: styles => <DeliverySVG className={styles.icons} />,

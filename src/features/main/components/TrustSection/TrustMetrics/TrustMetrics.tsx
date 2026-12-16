@@ -1,4 +1,4 @@
-import Button from '@/src/components/ui/Button/Button'
+import Button from '@/src/components/Button/Button'
 import styles from './TrustMetrics.module.scss'
 import clsx from 'clsx'
 import { certificatesData, certificatesIcon, trustData, trustIcon } from '../../../data/trustData'
@@ -54,13 +54,17 @@ const TrustMetrics = () => {
 				</div>
 			</div>
 			<div className={styles.trustIndicators}>
-				<Image src={'/images/background/trust.jpg'} alt='Women harvesting vegetables'  width={400} height={400} className={styles.trustIndicatorsImage}/>	
+				<Image
+					src={'/images/background/trust.jpg'}
+					alt="Women harvesting vegetables"
+					width={400}
+					height={400}
+					className={styles.trustIndicatorsImage}
+				/>
 				<div className={styles.trustContent}>
 					<h4 className={styles.trustTitle}>{t('Our Farm')}</h4>
 					<p className={styles.trustText}>{t('Work')}</p>
-					<Button href="/our-story" ariaLabel="Learn More" size="xs" 
-					
-					>
+					<Button href="/our-story" ariaLabel="Learn More" size="xs">
 						{t('Learn')}
 					</Button>
 				</div>

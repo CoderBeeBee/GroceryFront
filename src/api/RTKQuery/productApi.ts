@@ -1,13 +1,9 @@
 import { searchDataTypes } from '@/src/features/navigation/types/menu.types'
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import { baseApi } from './baseApi'
 
-
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL
 const PRODUCT_URL = process.env.NEXT_PUBLIC_PRODUCT_URL
 
-export const productApi = createApi({
-	reducerPath: 'product',
-	baseQuery: fetchBaseQuery({ baseUrl: BASE_URL, credentials: 'include' }),
+export const productApi = baseApi.injectEndpoints({
 	endpoints: builder => ({
 		createProduct: builder.mutation({
 			query: body => ({

@@ -1,9 +1,9 @@
-import SubscriptionLayout from '@/src/components/subscribe/SubscriptionLayout'
+import SubscriptionLayout from '@/src/features/subscribe/components/VerifySubLayout/VerifySubLayout'
 import Unsubscribe from '@/src/features/subscribe/Unsubscribe/Unsubscribe'
 import { redirect } from '@/src/lib/i18n/navigation'
 import { getLocale } from 'next-intl/server'
 
-const page = async ({ searchParams }: { searchParams: Promise<{email:string, token: string }> }) => {
+const page = async ({ searchParams }: { searchParams: Promise<{ email: string; token: string }> }) => {
 	const { email, token } = await searchParams
 	const locale = await getLocale()
 

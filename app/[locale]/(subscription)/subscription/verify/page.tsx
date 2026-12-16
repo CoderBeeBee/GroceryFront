@@ -1,13 +1,13 @@
-import SubscriptionLayout from '@/src/components/subscribe/SubscriptionLayout'
 import { globalMetaData } from '@/src/config/metadata/metadata'
-import VerifySubscription from '@/src/features/subscribe/VerifySubscription/VerifySubscription'
 import { redirect } from '@/src/lib/i18n/navigation'
 import { getLocale } from 'next-intl/server'
+import VerifySubContent from '@/src/features/subscribe/components/VerifySubContent/VerifySubContent'
+import VerifySubLayout from '@/src/features/subscribe/components/VerifySubLayout/VerifySubLayout'
 
 export const metadata = globalMetaData
-const page = async ({ searchParams }: { searchParams: Promise<{email:string, token: string }> }) => {
+const page = async ({ searchParams }: { searchParams: Promise<{ email: string; token: string }> }) => {
 	const params = await searchParams
-	const { email,token } = params
+	const { email, token } = params
 	const locale = await getLocale()
 
 	if (!token || !email) {
@@ -15,9 +15,9 @@ const page = async ({ searchParams }: { searchParams: Promise<{email:string, tok
 		return
 	}
 	return (
-		<SubscriptionLayout>
-			<VerifySubscription email={email} token={token} />
-		</SubscriptionLayout>
+		<VerifySubLayout>
+			<VerifySubContent email={email} token={token} />
+		</VerifySubLayout>
 	)
 }
 

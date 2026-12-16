@@ -1,4 +1,4 @@
-import NavButton from '@/src/components/ui/NavButton/NavButton'
+import NavButton from '@/src/components/NavButton/NavButton'
 import styles from './NavCart.module.scss'
 import { CartSVG } from '@/src/assets/icons/ShopIcons'
 

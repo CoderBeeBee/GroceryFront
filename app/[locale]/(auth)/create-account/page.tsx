@@ -1,14 +1,13 @@
-import Authorization from "@/src/components/auth/Authorization/Authorization"
+import Authorization from '@/src/features/auth/components/AuthLayout/AuthLayout'
 
-import CreateAccountForm from "@/src/features/auth/components/CreateAccountForm/CreateAccountForm"
-
+import CreateForm from '@/src/features/auth/components/CreateForm/CreateForm'
 
 const page = () => {
-  return (
-    <Authorization>
-      <CreateAccountForm/>
-    </Authorization>
-  )
+	return (
+		<Authorization>
+			<CreateForm />
+		</Authorization>
+	)
 }
 
 export default page

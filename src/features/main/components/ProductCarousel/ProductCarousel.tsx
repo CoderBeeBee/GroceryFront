@@ -3,7 +3,7 @@ import clsx from 'clsx'
 import styles from './ProductCarousel.module.scss'
 import { carouselCardsData } from '../../data/carouselCardsData'
 
-import CategoryCard from '@/src/components/ui/CategoryCard/CategoryCard'
+import CategoryCard from '@/src/components/CategoryCard/CategoryCard'
 import useCarouselSlide from '@/src/hooks/useCarouselSlide'
 import CarouselButton from '@/src/components/ui/CarouselButton/CarouselButton'
 

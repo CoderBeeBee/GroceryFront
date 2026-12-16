@@ -1,7 +1,6 @@
 
 import { useSignOutMutation } from '../api/RTKQuery/userApi'
 import { usePathname, useRouter } from '../lib/i18n/navigation'
-import { setSignOut } from '../store/useAuthStore'
 import { toggleNavActions } from '../store/useMenuStore'
 import { closeMobileMenu } from '../store/useMobileStore'
 
@@ -12,7 +11,7 @@ const useSignOut = () => {
 
 	const signOut = async () => {
 		try {
-			setSignOut()
+			// setSignOut()
 			
 			await signOutAction({})
 			

@@ -1,0 +1,17 @@
+.formButton {
+	padding: var(--padding_08);
+	font-size: var(--fontSize_18);
+	color: var(--white);
+	background-color: var(--primary);
+	border: none;
+	border-radius: var(--borderRadius04);
+	transition: background-color 0.3s ease-in;
+	cursor: pointer;
+
+	&:hover {
+		background-color: var(--color-green-950);
+	}
+
+	
+}
+

@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import styles from './TrustTop.module.scss'
-import Badges from '@/src/components/ui/Badges/Badges'
+import Badges from '@/src/components/Badges/Badges'
 import { heroBadges, heroBadgesIcons } from '../../../data/heroBadges'
 import { LeavesSVG } from '@/src/assets/icons/ShopIcons'
 import { useTranslations } from 'next-intl'
@@ -17,9 +17,7 @@ const TrustTop = () => {
 						<span className={styles.miniBadgesText}>{t('BadgesText')}</span>
 					</div>
 					<h2 className={styles.trustName}>{t('TrustName')}</h2>
-					<p className={styles.trustDescription}>
-						{t('TrustDesc')}
-					</p>
+					<p className={styles.trustDescription}>{t('TrustDesc')}</p>
 				</div>
 				<Badges data={heroBadges} badgesIcons={heroBadgesIcons} position="start" />
 			</div>

@@ -1,8 +1,9 @@
-import Main from '@/src/components/website/Main/Main'
+import MainLayout from '@/src/features/main/components/MainLayout/MainLayout'
+
 
 
 const page = () => {
-	return <Main />
+	return <MainLayout />
 }
 
 export default page

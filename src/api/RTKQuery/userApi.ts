@@ -1,56 +1,78 @@
 import { createAccountRequest } from '@/src/features/auth/schemas/createAccountSchema'
 import { messageResponseType } from '@/src/types/globalTypes'
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import { baseApi } from './baseApi'
+import { setSignIn, setSignOut } from '@/src/store/useAuthStore'
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL
 const USER_URL = process.env.NEXT_PUBLIC_USER_URL
 
-export const userApi = createApi({
-	reducerPath: 'user',
-	baseQuery: fetchBaseQuery({ baseUrl: `${BASE_URL}`, credentials: 'include' }),
-	tagTypes: ['User'],
+export const userApi = baseApi.injectEndpoints({
 	endpoints: builder => ({
 		createAccount: builder.mutation<messageResponseType, createAccountRequest>({
 			query: data => ({
 				url: `${USER_URL}/createUser`,
 				method: 'POST',
-				headers: { 'Content-type': 'application/json' },
 				body: data,
 			}),
-			invalidatesTags: () => [{ type: 'User' }],
+			invalidatesTags: ['User'],
 		}),
 		signIn: builder.mutation({
 			query: data => ({
 				url: `${USER_URL}/signIn`,
 				method: 'POST',
-				headers: { 'Content-type': 'application/json' },
 				body: data,
 			}),
+			invalidatesTags: ['User'], // Warto dodać, żeby po zalogowaniu odświeżyły się dane użytkownika
+			async onQueryStarted(_arg, {queryFulfilled}) {
+
+				try {
+					const {data}= await queryFulfilled
+					
+					setSignIn(data)
+				} catch  {
+					
+				}
+
+			},
 		}),
 		signOut: builder.mutation({
 			query: () => ({
 				url: `${USER_URL}/signOut`,
 				method: 'POST',
-				headers: { 'Content-type': 'application/json' },
 			}),
+			invalidatesTags: ['User'], // Czyści cache danych użytkownika po wylogowaniu
+			async onQueryStarted(_arg, {queryFulfilled}) {
+
+				try {
+					await queryFulfilled
+					setSignOut()
+					
+				} catch  {
+					
+				}
+
+			},
 		}),
 		verifyAccount: builder.mutation({
-			query:(data)=>({
+			query: data => ({
 				url: `${USER_URL}/verify-account`,
 				method: 'POST',
-				headers: { 'Content-type': 'application/json' },
 				body: data,
-			})
+			}),
 		}),
 		resendCode: builder.mutation({
-			query:(email)=>({
+			query: (email: string) => ({
 				url: `${USER_URL}/resend-code`,
 				method: 'POST',
-				headers: { 'Content-type': 'application/json' },
-				body:{ email},
-			})
-		})
+				body: { email },
+			}),
+		}),
 	}),
 })
 
-export const { useCreateAccountMutation, useSignInMutation, useSignOutMutation,useVerifyAccountMutation,useResendCodeMutation } = userApi
+export const {
+	useCreateAccountMutation,
+	useSignInMutation,
+	useSignOutMutation,
+	useVerifyAccountMutation,
+	useResendCodeMutation,
+} = userApi

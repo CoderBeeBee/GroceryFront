@@ -1,7 +1,7 @@
 'use client'
 import clsx from 'clsx'
 import styles from './ProductCardControllers.module.scss'
-import Button from '@/src/components/ui/Button/Button'
+import Button from '@/src/components/Button/Button'
 import { useTranslations } from 'next-intl'
 import useCardControls from '@/src/hooks/useCardControls'
 import { addToCart } from '@/src/store/useAddToCartStore'
